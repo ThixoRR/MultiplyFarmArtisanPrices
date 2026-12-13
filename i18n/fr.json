@@ -1,0 +1,10 @@
+{
+  "config.multiplier.name": "Multiplicateur de prix",
+  "config.multiplier.tooltip": "Multiplie le prix de vente final des produits activés (de x1 à x5).",
+  "config.crops.name": "Inclure les cultures",
+  "config.crops.tooltip": "Applique le multiplicateur aux légumes, fruits et fleurs.",
+  "config.animal.name": "Inclure les produits animaux",
+  "config.animal.tooltip": "Applique le multiplicateur aux œufs, au lait, à la laine, aux plumes de canard, aux pattes de lapin et aux truffes.",
+  "config.artisan.name": "Inclure les produits artisanaux",
+  "config.artisan.tooltip": "Applique le multiplicateur au vin, fromage, mayonnaise, confiture, miel, tissu, huiles et sirops."
+}

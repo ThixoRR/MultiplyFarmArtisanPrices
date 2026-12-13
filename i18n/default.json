@@ -1,0 +1,10 @@
+{
+  "config.multiplier.name": "Price multiplier",
+  "config.multiplier.tooltip": "Multiplies the final sell price of enabled products (from x1 to x5).",
+  "config.crops.name": "Include crops",
+  "config.crops.tooltip": "Applies the multiplier to vegetables, fruits, and flowers.",
+  "config.animal.name": "Include animal products",
+  "config.animal.tooltip": "Applies the multiplier to eggs, milk, wool, duck feathers, rabbit's feet, and truffles.",
+  "config.artisan.name": "Include artisan goods",
+  "config.artisan.tooltip": "Applies the multiplier to wine, cheese, mayonnaise, jelly, honey, cloth, oils, and syrups."
+}

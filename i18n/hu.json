@@ -1,0 +1,10 @@
+{
+  "config.multiplier.name": "Árszorzó",
+  "config.multiplier.tooltip": "Megszorozza az engedélyezett termékek végső eladási árát (x1-től x5-ig).",
+  "config.crops.name": "Termények bevonása",
+  "config.crops.tooltip": "Alkalmazza a szorzót a zöldségekre, gyümölcsökre és virágokra.",
+  "config.animal.name": "Állati termékek bevonása",
+  "config.animal.tooltip": "Alkalmazza a szorzót a tojásra, tejre, gyapjúra, kacsatollra, nyúllábra és szarvasgombára.",
+  "config.artisan.name": "Kézműves termékek bevonása",
+  "config.artisan.tooltip": "Alkalmazza a szorzót a borra, sajtra, majonézre, lekvárra, mézre, szövetre, olajokra és szirupokra."
+}

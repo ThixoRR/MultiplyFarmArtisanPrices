@@ -1,0 +1,10 @@
+{
+  "config.multiplier.name": "販売価格倍率",
+  "config.multiplier.tooltip": "有効なアイテムの最終販売価格に倍率をかけます（x1〜x5）。",
+  "config.crops.name": "作物を含める",
+  "config.crops.tooltip": "野菜、果物、花に倍率を適用します。",
+  "config.animal.name": "動物性生産物を含める",
+  "config.animal.tooltip": "タマゴ、ミルク、ウール、アヒルの羽、ウサギの足、トリュフに倍率を適用します。",
+  "config.artisan.name": "加工品を含める",
+  "config.artisan.tooltip": "ワイン、チーズ、マヨネーズ、ジャム、ハチミツ、布、オイル、シロップ類に倍率を適用します。"
+}

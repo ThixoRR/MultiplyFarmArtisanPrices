@@ -1,0 +1,10 @@
+{
+  "config.multiplier.name": "Fiyat çarpanı",
+  "config.multiplier.tooltip": "Etkin ürünlerin son satış fiyatını çarpar (x1 ile x5 arası).",
+  "config.crops.name": "Ekinleri dahil et",
+  "config.crops.tooltip": "Çarpanı sebzelere, meyvelere ve çiçeklere uygular.",
+  "config.animal.name": "Hayvansal ürünleri dahil et",
+  "config.animal.tooltip": "Çarpanı yumurta, süt, yün, ördek tüyü, tavşan ayağı ve trüf mantarına uygular.",
+  "config.artisan.name": "Zanaat ürünlerini dahil et",
+  "config.artisan.tooltip": "Çarpanı şarap, peynir, mayonez, reçel, bal, kumaş, yağlar ve şuruplara uygular."
+}
