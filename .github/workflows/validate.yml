@@ -1,0 +1,74 @@
+name: Validate Mod Metadata & Translations
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate manifest, version sync, and i18n keys
+        run: |
+          python3 - <<'EOF'
+          import glob
+          import json
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          errors = []
+
+          with open("manifest.json", encoding="utf-8") as f:
+              manifest = json.load(f)
+
+          for field in ("Name", "Author", "Version", "UniqueID", "EntryDll"):
+              if not manifest.get(field):
+                  errors.append(f"manifest.json missing or empty field: {field}")
+
+          csproj = ET.parse("MultiplyFarmArtisanPrices.csproj").getroot()
+          csproj_version = csproj.findtext(".//Version")
+          if csproj_version != manifest.get("Version"):
+              errors.append(
+                  f"Version mismatch: manifest.json={manifest.get('Version')} vs .csproj={csproj_version}"
+              )
+
+          with open("i18n/default.json", encoding="utf-8") as f:
+              default_i18n = json.load(f)
+
+          default_keys = set(default_i18n.keys())
+
+          for path in sorted(glob.glob("i18n/*.json")):
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              keys = set(data.keys())
+              missing = sorted(default_keys - keys)
+              extra = sorted(keys - default_keys)
+              if missing:
+                  errors.append(f"{path} missing keys: {missing}")
+              if extra:
+                  errors.append(f"{path} extra keys: {extra}")
+              for k, v in data.items():
+                  if not isinstance(v, str) or not v.strip():
+                      errors.append(f"{path} has empty/non-string value for '{k}'")
+
+          referenced_keys = set()
+          for cs_path in glob.glob("*.cs"):
+              with open(cs_path, encoding="utf-8") as f:
+                  text = f.read()
+              referenced_keys.update(re.findall(r'Translation\.Get\("([^"]+)"\)', text))
+
+          missing_in_default = sorted(referenced_keys - default_keys)
+          if missing_in_default:
+              errors.append(f"Keys referenced in C# missing from i18n/default.json: {missing_in_default}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print(f"OK: manifest v{manifest['Version']}, {len(glob.glob('i18n/*.json'))} i18n files, {len(default_keys)} keys verified.")
+          EOF

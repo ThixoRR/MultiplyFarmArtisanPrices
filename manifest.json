@@ -1,8 +1,8 @@
 {
   "Name": "Multiply Farm & Artisan Prices",
   "Author": "ThixoRR",
-  "Version": "1.0.0",
-  "Description": "Multiplies the sell price of farm and artisan products (configurable up to x5 via GMCM), preserving quality and profession multipliers.",
+  "Version": "1.1.0",
+  "Description": "Multiplies the sell price of farm and artisan products (x0.25 to x10, global or per category via GMCM), preserving quality and profession multipliers.",
   "UniqueID": "ThixoRR.MultiplyFarmArtisanPrices",
   "EntryDll": "MultiplyFarmArtisanPrices.dll",
   "MinimumApiVersion": "4.0.0",

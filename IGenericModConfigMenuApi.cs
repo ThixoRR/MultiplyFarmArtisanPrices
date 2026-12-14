@@ -1,4 +1,6 @@
 using System;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using StardewModdingAPI;
 
 namespace MultiplyFarmArtisanPrices
@@ -6,6 +8,8 @@ namespace MultiplyFarmArtisanPrices
     public interface IGenericModConfigMenuApi
     {
         void Register(IManifest mod, Action reset, Action save, bool titleScreenOnly = false);
+
+        void AddSectionTitle(IManifest mod, Func<string> text, Func<string>? tooltip = null);
 
         void AddBoolOption(
             IManifest mod,
@@ -28,5 +32,22 @@ namespace MultiplyFarmArtisanPrices
             Func<float, string>? formatValue = null,
             string? fieldId = null
         );
+
+        void AddComplexOption(
+            IManifest mod,
+            Func<string> name,
+            Action<SpriteBatch, Vector2> draw,
+            Func<string>? tooltip = null,
+            Action? beforeMenuOpened = null,
+            Action? beforeSave = null,
+            Action? afterSave = null,
+            Action? beforeReset = null,
+            Action? afterReset = null,
+            Action? beforeMenuClosed = null,
+            Func<int>? height = null,
+            string? fieldId = null
+        );
+
+        void OnFieldChanged(IManifest mod, Action<string, object> onChange);
     }
 }

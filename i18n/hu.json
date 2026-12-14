@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Árszorzó",
-  "config.multiplier.tooltip": "Megszorozza az engedélyezett termékek végső eladási árát (x1-től x5-ig).",
-  "config.crops.name": "Termények bevonása",
-  "config.crops.tooltip": "Alkalmazza a szorzót a zöldségekre, gyümölcsökre és virágokra.",
-  "config.animal.name": "Állati termékek bevonása",
-  "config.animal.tooltip": "Alkalmazza a szorzót a tojásra, tejre, gyapjúra, kacsatollra, nyúllábra és szarvasgombára.",
-  "config.artisan.name": "Kézműves termékek bevonása",
-  "config.artisan.tooltip": "Alkalmazza a szorzót a borra, sajtra, majonézre, lekvárra, mézre, szövetre, olajokra és szirupokra."
+  "config.section.general": "Általános",
+  "config.section.categories": "Kategóriák",
+  "config.multiplier.name": "Általános szorzó",
+  "config.multiplier.tooltip": "Megszorozza az engedélyezett termékek eladási árát (x0.25-től x10-ig). Csak akkor aktív, ha a kategória mód ki van kapcsolva.",
+  "config.useCategoryMultipliers.name": "Kategória mód",
+  "config.useCategoryMultipliers.tooltip": "Bekapcsolva zárolja az általános szorzót, és külön szorzót engedélyez minden aktív kategóriához.",
+  "config.crops.name": "Termények",
+  "config.crops.tooltip": "Alkalmazza a szorzót a zöldségekre, gyümölcsökre, virágokra, Édes ékkőbogyóra és kávébabra.",
+  "config.cropsMultiplier.name": "Termények szorzója",
+  "config.cropsMultiplier.tooltip": "Eladási árszorzó terményekhez. A Kategória mód és a Termények bekapcsolásakor szerkeszthető.",
+  "config.animal.name": "Állati termékek",
+  "config.animal.tooltip": "Alkalmazza a szorzót a tojásra (beleértve a dinoszaurusztojást), tejre, gyapjúra, kacsatollra, nyúllábra, húsra és szarvasgombára.",
+  "config.animalMultiplier.name": "Állati szorzó",
+  "config.animalMultiplier.tooltip": "Eladási árszorzó állati termékekhez. A Kategória mód és az Állati termékek bekapcsolásakor szerkeszthető.",
+  "config.artisan.name": "Kézműves termékek",
+  "config.artisan.tooltip": "Alkalmazza a szorzót a borra, sajtra, majonézre, lekvárra, mézre, szövetre, olajokra, füstölt halra, szárított árukra és szirupokra.",
+  "config.artisanMultiplier.name": "Kézműves szorzó",
+  "config.artisanMultiplier.tooltip": "Eladási árszorzó kézműves termékekhez és szirupokhoz. A Kategória mód és a Kézműves termékek bekapcsolásakor szerkeszthető."
 }

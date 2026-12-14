@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Multiplicador de preço",
-  "config.multiplier.tooltip": "Multiplica o preço final de venda dos produtos ativados (de x1 a x5).",
-  "config.crops.name": "Incluir plantações",
-  "config.crops.tooltip": "Aplica o multiplicador a legumes, frutas e flores.",
-  "config.animal.name": "Incluir produtos animais",
-  "config.animal.tooltip": "Aplica o multiplicador a ovos, leite, lã, penas de pato, pés de coelho e trufas.",
-  "config.artisan.name": "Incluir produtos artesanais",
-  "config.artisan.tooltip": "Aplica o multiplicador a vinho, queijo, maionese, geleia, mel, tecido, óleos e xaropes."
+  "config.section.general": "Geral",
+  "config.section.categories": "Categorias",
+  "config.multiplier.name": "Multiplicador global",
+  "config.multiplier.tooltip": "Multiplica o preço final de venda dos produtos ativados (de x0.25 a x10). Ativo apenas quando o modo por categoria está desativado.",
+  "config.useCategoryMultipliers.name": "Modo por categoria",
+  "config.useCategoryMultipliers.tooltip": "Quando ativado, bloqueia o multiplicador global e libera um multiplicador próprio para cada categoria.",
+  "config.crops.name": "Plantações",
+  "config.crops.tooltip": "Aplica o multiplicador a legumes, frutas, flores, fruta joia doce e grão de café.",
+  "config.cropsMultiplier.name": "Mult. de plantações",
+  "config.cropsMultiplier.tooltip": "Multiplicador de venda para plantações. Editável quando o modo por categoria e Plantações estão ativados.",
+  "config.animal.name": "Produtos animais",
+  "config.animal.tooltip": "Aplica o multiplicador a ovos (incluindo ovo de dinossauro), leite, lã, penas de pato, pés de coelho, carne e trufas.",
+  "config.animalMultiplier.name": "Mult. de animais",
+  "config.animalMultiplier.tooltip": "Multiplicador de venda para produtos animais. Editável quando o modo por categoria e Produtos animais estão ativados.",
+  "config.artisan.name": "Produtos artesanais",
+  "config.artisan.tooltip": "Aplica o multiplicador a vinho, queijo, maionese, geleia, mel, tecido, óleos, peixe defumado, desidratados e xaropes.",
+  "config.artisanMultiplier.name": "Mult. de artesanais",
+  "config.artisanMultiplier.tooltip": "Multiplicador de venda para produtos artesanais e xaropes. Editável quando o modo por categoria e Produtos artesanais estão ativados."
 }

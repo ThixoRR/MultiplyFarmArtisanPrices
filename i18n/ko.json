@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "판매 가격 배율",
-  "config.multiplier.tooltip": "활성화된 품목의 최종 판매 가격에 배율을 적용합니다(x1~x5).",
-  "config.crops.name": "농작물 포함",
-  "config.crops.tooltip": "채소, 과일, 꽃에 배율을 적용합니다.",
-  "config.animal.name": "동물 생산품 포함",
-  "config.animal.tooltip": "달걀, 우유, 양털, 오리 깃털, 토끼발, 송로버섯에 배율을 적용합니다.",
-  "config.artisan.name": "장인 제작품 포함",
-  "config.artisan.tooltip": "와인, 치즈, 마요네즈, 젤리, 꿀, 천, 오일, 시럽류에 배율을 적용합니다."
+  "config.section.general": "일반",
+  "config.section.categories": "카테고리",
+  "config.multiplier.name": "전체 배율",
+  "config.multiplier.tooltip": "활성화된 품목의 최종 판매 가격에 배율을 적용합니다(x0.25~x10). 카테고리별 모드가 꺼져 있을 때만 활성화됩니다.",
+  "config.useCategoryMultipliers.name": "카테고리별 모드",
+  "config.useCategoryMultipliers.tooltip": "켜면 전체 배율이 잠기고 각 카테고리별 배율을 따로 설정할 수 있습니다.",
+  "config.crops.name": "농작물",
+  "config.crops.tooltip": "채소, 과일, 꽃, 달콤한 보석 베리, 커피콩에 배율을 적용합니다.",
+  "config.cropsMultiplier.name": "농작물 배율",
+  "config.cropsMultiplier.tooltip": "농작물의 판매 가격 배율입니다. 카테고리별 모드와 농작물이 켜져 있을 때 수정할 수 있습니다.",
+  "config.animal.name": "동물 생산품",
+  "config.animal.tooltip": "달걀(공룡 알 포함), 우유, 양털, 오리 깃털, 토끼발, 고기, 송로버섯에 배율을 적용합니다.",
+  "config.animalMultiplier.name": "동물 배율",
+  "config.animalMultiplier.tooltip": "동물 생산품의 판매 가격 배율입니다. 카테고리별 모드와 동물 생산품이 켜져 있을 때 수정할 수 있습니다.",
+  "config.artisan.name": "장인 제작품",
+  "config.artisan.tooltip": "와인, 치즈, 마요네즈, 젤리, 꿀, 천, 오일, 훈제 생선, 건조 식품, 시럽류에 배율을 적용합니다.",
+  "config.artisanMultiplier.name": "장인 배율",
+  "config.artisanMultiplier.tooltip": "장인 제작품과 시럽류의 판매 가격 배율입니다. 카테고리별 모드와 장인 제작품이 켜져 있을 때 수정할 수 있습니다."
 }

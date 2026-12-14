@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "販売価格倍率",
-  "config.multiplier.tooltip": "有効なアイテムの最終販売価格に倍率をかけます（x1〜x5）。",
-  "config.crops.name": "作物を含める",
-  "config.crops.tooltip": "野菜、果物、花に倍率を適用します。",
-  "config.animal.name": "動物性生産物を含める",
-  "config.animal.tooltip": "タマゴ、ミルク、ウール、アヒルの羽、ウサギの足、トリュフに倍率を適用します。",
-  "config.artisan.name": "加工品を含める",
-  "config.artisan.tooltip": "ワイン、チーズ、マヨネーズ、ジャム、ハチミツ、布、オイル、シロップ類に倍率を適用します。"
+  "config.section.general": "一般",
+  "config.section.categories": "カテゴリ",
+  "config.multiplier.name": "全体の倍率",
+  "config.multiplier.tooltip": "有効なアイテムの最終販売価格に倍率をかけます（x0.25〜x10）。カテゴリ別モードがオフのときのみ有効。",
+  "config.useCategoryMultipliers.name": "カテゴリ別モード",
+  "config.useCategoryMultipliers.tooltip": "オンにすると全体倍率をロックし、各カテゴリごとの倍率を使えます。",
+  "config.crops.name": "作物",
+  "config.crops.tooltip": "野菜、果物、花、スイートジェムベリー、コーヒー豆に倍率を適用します。",
+  "config.cropsMultiplier.name": "作物の倍率",
+  "config.cropsMultiplier.tooltip": "作物の販売価格倍率。カテゴリ別モードと作物がオンのとき編集できます。",
+  "config.animal.name": "動物性生産物",
+  "config.animal.tooltip": "タマゴ（恐竜のタマゴを含む）、ミルク、ウール、アヒルの羽、ウサギの足、肉、トリュフに倍率を適用します。",
+  "config.animalMultiplier.name": "動物の倍率",
+  "config.animalMultiplier.tooltip": "動物性生産物の販売価格倍率。カテゴリ別モードと動物性生産物がオンのとき編集できます。",
+  "config.artisan.name": "加工品",
+  "config.artisan.tooltip": "ワイン、チーズ、マヨネーズ、ジャム、ハチミツ、布、オイル、燻製魚、乾燥品、シロップ類に倍率を適用します。",
+  "config.artisanMultiplier.name": "加工品の倍率",
+  "config.artisanMultiplier.tooltip": "加工品とシロップ類の販売価格倍率。カテゴリ別モードと加工品がオンのとき編集できます。"
 }

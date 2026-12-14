@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Preismultiplikator",
-  "config.multiplier.tooltip": "Multipliziert den endgültigen Verkaufspreis der aktivierten Produkte (von x1 bis x5).",
-  "config.crops.name": "Feldfrüchte einschließen",
-  "config.crops.tooltip": "Wendet den Multiplikator auf Gemüse, Obst und Blumen an.",
-  "config.animal.name": "Tierische Produkte einschließen",
-  "config.animal.tooltip": "Wendet den Multiplikator auf Eier, Milch, Wolle, Entenfedern, Hasenpfoten und Trüffel an.",
-  "config.artisan.name": "Handwerkswaren einschließen",
-  "config.artisan.tooltip": "Wendet den Multiplikator auf Wein, Käse, Mayonnaise, Gelee, Honig, Stoff, Öle und Sirup an."
+  "config.section.general": "Allgemein",
+  "config.section.categories": "Kategorien",
+  "config.multiplier.name": "Globaler Faktor",
+  "config.multiplier.tooltip": "Multipliziert den Verkaufspreis aktivierter Produkte (x0.25 bis x10). Nur aktiv, wenn der Kategoriemodus aus ist.",
+  "config.useCategoryMultipliers.name": "Pro Kategorie",
+  "config.useCategoryMultipliers.tooltip": "Sperrt den globalen Faktor und ermöglicht für jede aktivierte Kategorie einen eigenen Multiplikator.",
+  "config.crops.name": "Feldfrüchte",
+  "config.crops.tooltip": "Wendet den Multiplikator auf Gemüse, Obst, Blumen, Süße Edelsteinbeere und Kaffeebohne an.",
+  "config.cropsMultiplier.name": "Feldfrüchte-Faktor",
+  "config.cropsMultiplier.tooltip": "Verkaufspreismultiplikator für Feldfrüchte. Bearbeitbar, wenn Pro Kategorie und Feldfrüchte aktiv sind.",
+  "config.animal.name": "Tierische Produkte",
+  "config.animal.tooltip": "Wendet den Multiplikator auf Eier (inkl. Dinosaurier-Ei), Milch, Wolle, Entenfedern, Hasenpfoten, Fleisch und Trüffel an.",
+  "config.animalMultiplier.name": "Tierprodukte-Faktor",
+  "config.animalMultiplier.tooltip": "Verkaufspreismultiplikator für tierische Produkte. Bearbeitbar, wenn Pro Kategorie und Tierische Produkte aktiv sind.",
+  "config.artisan.name": "Handwerkswaren",
+  "config.artisan.tooltip": "Wendet den Multiplikator auf Wein, Käse, Mayonnaise, Gelee, Honig, Stoff, Öle, Räucherfisch, Trockenwaren und Sirup an.",
+  "config.artisanMultiplier.name": "Handwerk-Faktor",
+  "config.artisanMultiplier.tooltip": "Verkaufspreismultiplikator für Handwerkswaren und Sirup. Bearbeitbar, wenn Pro Kategorie und Handwerkswaren aktiv sind."
 }

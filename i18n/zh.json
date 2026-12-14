@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "售价倍率",
-  "config.multiplier.tooltip": "将已启用物品的最终售价乘以该倍率（x1 到 x5）。",
-  "config.crops.name": "包含农作物",
-  "config.crops.tooltip": "对蔬菜、水果和花卉应用倍率。",
-  "config.animal.name": "包含动物制品",
-  "config.animal.tooltip": "对蛋、奶、羊毛、鸭毛、兔子的脚和松露应用倍率。",
-  "config.artisan.name": "包含工匠物品",
-  "config.artisan.tooltip": "对果酒、奶酪、蛋黄酱、果酱、蜂蜜、布料、油类和糖浆应用倍率。"
+  "config.section.general": "常规",
+  "config.section.categories": "分类",
+  "config.multiplier.name": "全局倍率",
+  "config.multiplier.tooltip": "将已启用物品的最终售价乘以该倍率（x0.25 到 x10）。仅在关闭分类模式时可用。",
+  "config.useCategoryMultipliers.name": "按分类设置倍率",
+  "config.useCategoryMultipliers.tooltip": "启用后将锁定全局倍率，并允许为下方每个已启用的分类单独设置倍率。",
+  "config.crops.name": "农作物",
+  "config.crops.tooltip": "对蔬菜、水果、花卉、宝石甜莓和咖啡豆应用倍率。",
+  "config.cropsMultiplier.name": "农作物倍率",
+  "config.cropsMultiplier.tooltip": "农作物的售价倍率。启用按分类设置倍率和农作物时可调整。",
+  "config.animal.name": "动物制品",
+  "config.animal.tooltip": "对蛋（含恐龙蛋）、奶、羊毛、鸭毛、兔子的脚、肉类和松露应用倍率。",
+  "config.animalMultiplier.name": "动物制品倍率",
+  "config.animalMultiplier.tooltip": "动物制品的售价倍率。启用按分类设置倍率和动物制品时可调整。",
+  "config.artisan.name": "工匠物品",
+  "config.artisan.tooltip": "对果酒、奶酪、蛋黄酱、果酱、蜂蜜、布料、油类、熏鱼、干制食品和糖浆应用倍率。",
+  "config.artisanMultiplier.name": "工匠物品倍率",
+  "config.artisanMultiplier.tooltip": "工匠物品和糖浆的售价倍率。启用按分类设置倍率和工匠物品时可调整。"
 }

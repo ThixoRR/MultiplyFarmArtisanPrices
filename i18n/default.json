@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Price multiplier",
-  "config.multiplier.tooltip": "Multiplies the final sell price of enabled products (from x1 to x5).",
-  "config.crops.name": "Include crops",
-  "config.crops.tooltip": "Applies the multiplier to vegetables, fruits, and flowers.",
-  "config.animal.name": "Include animal products",
-  "config.animal.tooltip": "Applies the multiplier to eggs, milk, wool, duck feathers, rabbit's feet, and truffles.",
-  "config.artisan.name": "Include artisan goods",
-  "config.artisan.tooltip": "Applies the multiplier to wine, cheese, mayonnaise, jelly, honey, cloth, oils, and syrups."
+  "config.section.general": "General",
+  "config.section.categories": "Categories",
+  "config.multiplier.name": "Global multiplier",
+  "config.multiplier.tooltip": "Multiplies the final sell price of enabled products (x0.25 to x10). Active only when per-category mode is off.",
+  "config.useCategoryMultipliers.name": "Per-category mode",
+  "config.useCategoryMultipliers.tooltip": "When enabled, locks the global multiplier and lets each enabled category use its own multiplier below.",
+  "config.crops.name": "Crops",
+  "config.crops.tooltip": "Applies the multiplier to vegetables, fruits, flowers, Sweet Gem Berry, and Coffee Bean.",
+  "config.cropsMultiplier.name": "Crops multiplier",
+  "config.cropsMultiplier.tooltip": "Sell price multiplier for crops. Editable when per-category mode and Crops are enabled.",
+  "config.animal.name": "Animal products",
+  "config.animal.tooltip": "Applies the multiplier to eggs (including Dinosaur Egg), milk, wool, duck feathers, rabbit's feet, meat, and truffles.",
+  "config.animalMultiplier.name": "Animal multiplier",
+  "config.animalMultiplier.tooltip": "Sell price multiplier for animal products. Editable when per-category mode and Animal products are enabled.",
+  "config.artisan.name": "Artisan goods",
+  "config.artisan.tooltip": "Applies the multiplier to wine, cheese, mayonnaise, jelly, honey, cloth, oils, smoked fish, dried goods, and syrups.",
+  "config.artisanMultiplier.name": "Artisan multiplier",
+  "config.artisanMultiplier.tooltip": "Sell price multiplier for artisan goods and syrups. Editable when per-category mode and Artisan goods are enabled."
 }

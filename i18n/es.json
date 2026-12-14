@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Multiplicador de precio",
-  "config.multiplier.tooltip": "Multiplica el precio final de venta de los productos habilitados (de x1 a x5).",
-  "config.crops.name": "Incluir cultivos",
-  "config.crops.tooltip": "Aplica el multiplicador a verduras, frutas y flores.",
-  "config.animal.name": "Incluir productos animales",
-  "config.animal.tooltip": "Aplica el multiplicador a huevos, leche, lana, plumas de pato, patas de conejo y trufas.",
-  "config.artisan.name": "Incluir productos artesanales",
-  "config.artisan.tooltip": "Aplica el multiplicador a vino, queso, mayonesa, mermelada, miel, tela, aceites y jarabes."
+  "config.section.general": "General",
+  "config.section.categories": "Categorías",
+  "config.multiplier.name": "Multiplicador global",
+  "config.multiplier.tooltip": "Multiplica el precio final de venta de los productos habilitados (de x0.25 a x10). Solo activo cuando el modo por categoría está desactivado.",
+  "config.useCategoryMultipliers.name": "Modo por categoría",
+  "config.useCategoryMultipliers.tooltip": "Al activarlo, bloquea el multiplicador global y permite usar un multiplicador propio por cada categoría.",
+  "config.crops.name": "Cultivos",
+  "config.crops.tooltip": "Aplica el multiplicador a verduras, frutas, flores, baya gema dulce y grano de café.",
+  "config.cropsMultiplier.name": "Mult. de cultivos",
+  "config.cropsMultiplier.tooltip": "Multiplicador de venta para cultivos. Editable cuando el modo por categoría y Cultivos están activados.",
+  "config.animal.name": "Productos animales",
+  "config.animal.tooltip": "Aplica el multiplicador a huevos (incluido huevo de dinosaurio), leche, lana, plumas de pato, patas de conejo, carne y trufas.",
+  "config.animalMultiplier.name": "Mult. de animales",
+  "config.animalMultiplier.tooltip": "Multiplicador de venta para productos animales. Editable cuando el modo por categoría y Productos animales están activados.",
+  "config.artisan.name": "Productos artesanales",
+  "config.artisan.tooltip": "Aplica el multiplicador a vino, queso, mayonesa, mermelada, miel, tela, aceites, pescado ahumado, deshidratados y jarabes.",
+  "config.artisanMultiplier.name": "Mult. de artesanales",
+  "config.artisanMultiplier.tooltip": "Multiplicador de venta para productos artesanales y jarabes. Editable cuando el modo por categoría y Productos artesanales están activados."
 }

@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Moltiplicatore di prezzo",
-  "config.multiplier.tooltip": "Moltiplica il prezzo finale di vendita dei prodotti abilitati (da x1 a x5).",
-  "config.crops.name": "Includi raccolti",
-  "config.crops.tooltip": "Applica il moltiplicatore a verdure, frutta e fiori.",
-  "config.animal.name": "Includi prodotti animali",
-  "config.animal.tooltip": "Applica il moltiplicatore a uova, latte, lana, piume d'anatra, zampe di coniglio e tartufi.",
-  "config.artisan.name": "Includi prodotti artigianali",
-  "config.artisan.tooltip": "Applica il moltiplicatore a vino, formaggio, maionese, marmellata, miele, stoffa, oli e sciroppi."
+  "config.section.general": "Generale",
+  "config.section.categories": "Categorie",
+  "config.multiplier.name": "Moltiplicatore globale",
+  "config.multiplier.tooltip": "Moltiplica il prezzo di vendita finale dei prodotti abilitati (da x0.25 a x10). Attivo solo con modalità per categoria disattivata.",
+  "config.useCategoryMultipliers.name": "Modalità per categoria",
+  "config.useCategoryMultipliers.tooltip": "Quando attivata, blocca il moltiplicatore globale e abilita un moltiplicatore separato per ogni categoria.",
+  "config.crops.name": "Raccolti",
+  "config.crops.tooltip": "Applica il moltiplicatore a verdure, frutta, fiori, bacca gemma dolce e chicco di caffè.",
+  "config.cropsMultiplier.name": "Molt. raccolti",
+  "config.cropsMultiplier.tooltip": "Moltiplicatore di vendita per i raccolti. Modificabile quando Modalità per categoria e Raccolti sono attivi.",
+  "config.animal.name": "Prodotti animali",
+  "config.animal.tooltip": "Applica il moltiplicatore a uova (incluso uovo di dinosauro), latte, lana, piume d'anatra, zampe di coniglio, carne e tartufi.",
+  "config.animalMultiplier.name": "Molt. animali",
+  "config.animalMultiplier.tooltip": "Moltiplicatore di vendita per i prodotti animali. Modificabile quando Modalità per categoria e Prodotti animali sono attivi.",
+  "config.artisan.name": "Prodotti artigianali",
+  "config.artisan.tooltip": "Applica il moltiplicatore a vino, formaggio, maionese, marmellata, miele, stoffa, oli, pesce affumicato, essiccati e sciroppi.",
+  "config.artisanMultiplier.name": "Molt. artigianali",
+  "config.artisanMultiplier.tooltip": "Moltiplicatore di vendita per prodotti artigianali e sciroppi. Modificabile quando Modalità per categoria e Prodotti artigianali sono attivi."
 }

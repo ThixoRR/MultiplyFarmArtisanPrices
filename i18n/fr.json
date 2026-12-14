@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Multiplicateur de prix",
-  "config.multiplier.tooltip": "Multiplie le prix de vente final des produits activés (de x1 à x5).",
-  "config.crops.name": "Inclure les cultures",
-  "config.crops.tooltip": "Applique le multiplicateur aux légumes, fruits et fleurs.",
-  "config.animal.name": "Inclure les produits animaux",
-  "config.animal.tooltip": "Applique le multiplicateur aux œufs, au lait, à la laine, aux plumes de canard, aux pattes de lapin et aux truffes.",
-  "config.artisan.name": "Inclure les produits artisanaux",
-  "config.artisan.tooltip": "Applique le multiplicateur au vin, fromage, mayonnaise, confiture, miel, tissu, huiles et sirops."
+  "config.section.general": "Général",
+  "config.section.categories": "Catégories",
+  "config.multiplier.name": "Multiplicateur global",
+  "config.multiplier.tooltip": "Multiplie le prix de vente final des produits activés (x0.25 à x10). Actif uniquement lorsque le mode par catégorie est désactivé.",
+  "config.useCategoryMultipliers.name": "Mode par catégorie",
+  "config.useCategoryMultipliers.tooltip": "Une fois activé, verrouille le multiplicateur global et permet à chaque catégorie d'utiliser son propre multiplicateur.",
+  "config.crops.name": "Cultures",
+  "config.crops.tooltip": "Applique le multiplicateur aux légumes, fruits, fleurs, baie gemme sucrée et grain de café.",
+  "config.cropsMultiplier.name": "Mult. cultures",
+  "config.cropsMultiplier.tooltip": "Multiplicateur de vente pour les cultures. Modifiable lorsque le mode par catégorie et Cultures sont activés.",
+  "config.animal.name": "Produits animaux",
+  "config.animal.tooltip": "Applique le multiplicateur aux œufs (y compris œuf de dinosaure), au lait, à la laine, aux plumes de canard, aux pattes de lapin, à la viande et aux truffes.",
+  "config.animalMultiplier.name": "Mult. animaux",
+  "config.animalMultiplier.tooltip": "Multiplicateur de vente pour les produits animaux. Modifiable lorsque le mode par catégorie et Produits animaux sont activés.",
+  "config.artisan.name": "Produits artisanaux",
+  "config.artisan.tooltip": "Applique le multiplicateur au vin, fromage, mayonnaise, confiture, miel, tissu, huiles, poisson fumé, produits séchés et sirops.",
+  "config.artisanMultiplier.name": "Mult. artisanaux",
+  "config.artisanMultiplier.tooltip": "Multiplicateur de vente pour les produits artisanaux et sirops. Modifiable lorsque le mode par catégorie et Produits artisanaux sont activés."
 }

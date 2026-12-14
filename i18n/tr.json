@@ -1,10 +1,20 @@
 {
-  "config.multiplier.name": "Fiyat çarpanı",
-  "config.multiplier.tooltip": "Etkin ürünlerin son satış fiyatını çarpar (x1 ile x5 arası).",
-  "config.crops.name": "Ekinleri dahil et",
-  "config.crops.tooltip": "Çarpanı sebzelere, meyvelere ve çiçeklere uygular.",
-  "config.animal.name": "Hayvansal ürünleri dahil et",
-  "config.animal.tooltip": "Çarpanı yumurta, süt, yün, ördek tüyü, tavşan ayağı ve trüf mantarına uygular.",
-  "config.artisan.name": "Zanaat ürünlerini dahil et",
-  "config.artisan.tooltip": "Çarpanı şarap, peynir, mayonez, reçel, bal, kumaş, yağlar ve şuruplara uygular."
+  "config.section.general": "Genel",
+  "config.section.categories": "Kategoriler",
+  "config.multiplier.name": "Genel çarpan",
+  "config.multiplier.tooltip": "Etkin ürünlerin son satış fiyatını çarpar (x0.25 ile x10 arası). Yalnızca kategori modu kapalıyken etkindir.",
+  "config.useCategoryMultipliers.name": "Kategori modu",
+  "config.useCategoryMultipliers.tooltip": "Açıldığında genel çarpanı kilitler ve her etkin kategori için ayrı çarpan ayarlamanızı sağlar.",
+  "config.crops.name": "Ekinler",
+  "config.crops.tooltip": "Çarpanı sebzelere, meyvelere, çiçeklere, Tatlı Mücevher Meyvesi'ne ve Kahve Çekirdeği'ne uygular.",
+  "config.cropsMultiplier.name": "Ekin çarpanı",
+  "config.cropsMultiplier.tooltip": "Ekinler için satış fiyatı çarpanı. Kategori modu ve Ekinler etkinken düzenlenebilir.",
+  "config.animal.name": "Hayvansal ürünler",
+  "config.animal.tooltip": "Çarpanı yumurtalara (Dinozor Yumurtası dahil), süte, yüne, ördek tüyüne, tavşan ayağına, ete ve trüf mantarına uygular.",
+  "config.animalMultiplier.name": "Hayvansal çarpan",
+  "config.animalMultiplier.tooltip": "Hayvansal ürünler için satış fiyatı çarpanı. Kategori modu ve Hayvansal ürünler etkinken düzenlenebilir.",
+  "config.artisan.name": "Zanaat ürünleri",
+  "config.artisan.tooltip": "Çarpanı şarap, peynir, mayonez, reçel, bal, kumaş, yağlar, tütsülenmiş balık, kurutulmuş ürünler ve şuruplara uygular.",
+  "config.artisanMultiplier.name": "Zanaat çarpanı",
+  "config.artisanMultiplier.tooltip": "Zanaat ürünleri ve şuruplar için satış fiyatı çarpanı. Kategori modu ve Zanaat ürünleri etkinken düzenlenebilir."
 }
