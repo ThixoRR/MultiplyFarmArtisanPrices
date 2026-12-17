@@ -1,5 +1,7 @@
 {
   "config.section.general": "General",
+  "config.section.general.farmhand": "General (Host)",
+  "config.section.general.farmhand.tooltip": "Synced from the multiplayer host. Options are read-only here and your local config.json will not be modified.",
   "config.section.categories": "Categories",
   "config.multiplier.name": "Global multiplier",
   "config.multiplier.tooltip": "Multiplies the final sell price of enabled products (x0.25 to x10). Active only when per-category mode is off.",
@@ -16,5 +18,20 @@
   "config.artisan.name": "Artisan goods",
   "config.artisan.tooltip": "Applies the multiplier to wine, cheese, mayonnaise, jelly, honey, cloth, oils, smoked fish, dried goods, and syrups.",
   "config.artisanMultiplier.name": "Artisan multiplier",
-  "config.artisanMultiplier.tooltip": "Sell price multiplier for artisan goods and syrups. Editable when per-category mode and Artisan goods are enabled."
+  "config.artisanMultiplier.tooltip": "Sell price multiplier for artisan goods and syrups. Editable when per-category mode and Artisan goods are enabled.",
+  "config.section.hotkeys": "Hotkeys",
+  "config.includeKey.name": "Include held item",
+  "config.includeKey.tooltip": "Includes the currently held item so its sell price is multiplied (even outside enabled categories).",
+  "config.excludeKey.name": "Exclude held item",
+  "config.excludeKey.tooltip": "Excludes the currently held item so its sell price stays vanilla.",
+  "config.clearRulesKey.name": "Clear custom rules",
+  "config.clearRulesKey.tooltip": "Clears all custom include and exclude rules.",
+  "hud.holdItem": "Hold an item in your hand first.",
+  "hud.hostControlled": "Prices are controlled by the multiplayer host.",
+  "hud.included": "Included {{item}} ({{multiplier}}).",
+  "hud.alreadyIncluded": "{{item}} is already multiplied ({{multiplier}}).",
+  "hud.excluded": "Excluded {{item}} (vanilla price).",
+  "hud.alreadyExcluded": "{{item}} is already at vanilla price.",
+  "hud.rulesCleared": "Cleared custom rules ({{count}}).",
+  "hud.rulesAlreadyEmpty": "There are no custom rules to clear."
 }

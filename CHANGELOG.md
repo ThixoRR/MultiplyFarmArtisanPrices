@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0
+
+### Added
+- **Multiplayer Co-op Sync (Host → Farmhands):** automatically syncs the host's active configuration (multipliers, category toggles, and custom rules) to connected farmhands on join (`PeerConnected` + `SaveLoaded` fallback) and live whenever updated via GMCM or console commands.
+- **Farmhand GMCM protection:** while synced from a host, GMCM displays the host's active values under a localized `General (Host)` section, locks sliders, and leaves the farmhand's local `config.json` untouched (restoring local settings automatically upon returning to the title screen).
+- **Custom Whitelist & Blacklist (`IncludeItemIds` / `ExcludeItemIds`):** configure per-item or modded exceptions in `config.json` using `QualifiedItemId` (e.g. `"(O)812"`), `ItemId`, exact item name (e.g. `"Starfruit Wine"`), or context tags (`"tag:forage_item"`). `ExcludeItemIds` takes precedence over categories and `IncludeItemIds`.
+- **In-game rule hotkeys:** press `Add` (Numpad `+`) to include the held item, `OemMinus` (`-`) to exclude it, or `LeftAlt + Delete` to clear all custom rules (all rebindable via GMCM) with idempotent behavior and localized HUD notifications across all 12 official languages.
+- **New SMAPI console commands:** `mfap_include`, `mfap_exclude`, `mfap_rules`, and `mfap_reload` for live rule management without restarting.
+
+### Improved
+- `mfap_inspect` now displays the exact match reason (Category, Whitelist, Blacklist, or Not matched) and lists the held item's context tags.
+- `mfap_status` now displays multiplayer sync status and custom rule counts.
+- Allocation-free precompiled rule matching (`ItemRuleMatcher`) on the `sellToStorePrice` hot path.
+- Added `Nexus:57016` to `UpdateKeys` in `manifest.json` for direct SMAPI update notifications.
+
 ## 1.1.0
 
 ### Fixed

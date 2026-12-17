@@ -1,5 +1,7 @@
 {
   "config.section.general": "Generale",
+  "config.section.general.farmhand": "Generale (Host)",
+  "config.section.general.farmhand.tooltip": "Sincronizzato con l'host multigiocatore. Le opzioni sono in sola lettura e il tuo config.json locale non verrà modificato.",
   "config.section.categories": "Categorie",
   "config.multiplier.name": "Moltiplicatore globale",
   "config.multiplier.tooltip": "Moltiplica il prezzo di vendita finale dei prodotti abilitati (da x0.25 a x10). Attivo solo con modalità per categoria disattivata.",
@@ -16,5 +18,20 @@
   "config.artisan.name": "Prodotti artigianali",
   "config.artisan.tooltip": "Applica il moltiplicatore a vino, formaggio, maionese, marmellata, miele, stoffa, oli, pesce affumicato, essiccati e sciroppi.",
   "config.artisanMultiplier.name": "Molt. artigianali",
-  "config.artisanMultiplier.tooltip": "Moltiplicatore di vendita per prodotti artigianali e sciroppi. Modificabile quando Modalità per categoria e Prodotti artigianali sono attivi."
+  "config.artisanMultiplier.tooltip": "Moltiplicatore di vendita per prodotti artigianali e sciroppi. Modificabile quando Modalità per categoria e Prodotti artigianali sono attivi.",
+  "config.section.hotkeys": "Scorciatoie",
+  "config.includeKey.name": "Includi oggetto",
+  "config.includeKey.tooltip": "Include l'oggetto in mano per moltiplicarne il prezzo di vendita (anche fuori dalle categorie attive).",
+  "config.excludeKey.name": "Escludi oggetto",
+  "config.excludeKey.tooltip": "Esclude l'oggetto in mano per mantenerne il prezzo di vendita vanilla.",
+  "config.clearRulesKey.name": "Cancella regole",
+  "config.clearRulesKey.tooltip": "Cancella tutte le regole personalizzate di inclusione ed esclusione.",
+  "hud.holdItem": "Tieni prima un oggetto in mano.",
+  "hud.hostControlled": "I prezzi sono controllati dall'host multigiocatore.",
+  "hud.included": "Incluso: {{item}} ({{multiplier}}).",
+  "hud.alreadyIncluded": "{{item}} è già moltiplicato ({{multiplier}}).",
+  "hud.excluded": "Escluso: {{item}} (prezzo vanilla).",
+  "hud.alreadyExcluded": "{{item}} ha già il prezzo vanilla.",
+  "hud.rulesCleared": "Regole personalizzate cancellate ({{count}}).",
+  "hud.rulesAlreadyEmpty": "Nessuna regola personalizzata da cancellare."
 }

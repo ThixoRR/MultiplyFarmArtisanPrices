@@ -59,7 +59,7 @@ jobs:
           for cs_path in glob.glob("*.cs"):
               with open(cs_path, encoding="utf-8") as f:
                   text = f.read()
-              referenced_keys.update(re.findall(r'Translation\.Get\("([^"]+)"\)', text))
+              referenced_keys.update(re.findall(r'Translation\.Get\(\s*"([^"]+)"', text))
 
           missing_in_default = sorted(referenced_keys - default_keys)
           if missing_in_default:

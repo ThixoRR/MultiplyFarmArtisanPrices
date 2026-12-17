@@ -1,5 +1,7 @@
 {
   "config.section.general": "Általános",
+  "config.section.general.farmhand": "Általános (Host)",
+  "config.section.general.farmhand.tooltip": "A többjátékos mód hostjával szinkronizálva. Ezek a beállítások csak olvashatók, a helyi config.json nem módosul.",
   "config.section.categories": "Kategóriák",
   "config.multiplier.name": "Általános szorzó",
   "config.multiplier.tooltip": "Megszorozza az engedélyezett termékek eladási árát (x0.25-től x10-ig). Csak akkor aktív, ha a kategória mód ki van kapcsolva.",
@@ -16,5 +18,20 @@
   "config.artisan.name": "Kézműves termékek",
   "config.artisan.tooltip": "Alkalmazza a szorzót a borra, sajtra, majonézre, lekvárra, mézre, szövetre, olajokra, füstölt halra, szárított árukra és szirupokra.",
   "config.artisanMultiplier.name": "Kézműves szorzó",
-  "config.artisanMultiplier.tooltip": "Eladási árszorzó kézműves termékekhez és szirupokhoz. A Kategória mód és a Kézműves termékek bekapcsolásakor szerkeszthető."
+  "config.artisanMultiplier.tooltip": "Eladási árszorzó kézműves termékekhez és szirupokhoz. A Kategória mód és a Kézműves termékek bekapcsolásakor szerkeszthető.",
+  "config.section.hotkeys": "Gyorsbillentyűk",
+  "config.includeKey.name": "Kézben lévő bevonása",
+  "config.includeKey.tooltip": "Bevonja a kézben tartott tárgyat, hogy az aktív kategóriákon kívül is szorozva legyen az eladási ára.",
+  "config.excludeKey.name": "Kézben lévő kizárása",
+  "config.excludeKey.tooltip": "Kizárja a kézben tartott tárgyat, hogy megmaradjon az alap eladási ára.",
+  "config.clearRulesKey.name": "Szabályok törlése",
+  "config.clearRulesKey.tooltip": "Törli az összes egyéni bevonási és kizárási szabályt.",
+  "hud.holdItem": "Előbb vegyél a kezedbe egy tárgyat.",
+  "hud.hostControlled": "Az árakat a többjátékos hoszt irányítja.",
+  "hud.included": "Bevonva: {{item}} ({{multiplier}}).",
+  "hud.alreadyIncluded": "{{item}} már szorozva van ({{multiplier}}).",
+  "hud.excluded": "Kizárva: {{item}} (alap ár).",
+  "hud.alreadyExcluded": "{{item}} már alap áron van.",
+  "hud.rulesCleared": "Egyéni szabályok törölve ({{count}}).",
+  "hud.rulesAlreadyEmpty": "Nincsenek törölhető egyéni szabályok."
 }

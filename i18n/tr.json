@@ -1,5 +1,7 @@
 {
   "config.section.general": "Genel",
+  "config.section.general.farmhand": "Genel (Sunucu)",
+  "config.section.general.farmhand.tooltip": "Çok oyunculu sunucuyla senkronize edildi. Bu ayarlar salt okunurdur ve yerel config.json dosyanız değiştirilmez.",
   "config.section.categories": "Kategoriler",
   "config.multiplier.name": "Genel çarpan",
   "config.multiplier.tooltip": "Etkin ürünlerin son satış fiyatını çarpar (x0.25 ile x10 arası). Yalnızca kategori modu kapalıyken etkindir.",
@@ -16,5 +18,20 @@
   "config.artisan.name": "Zanaat ürünleri",
   "config.artisan.tooltip": "Çarpanı şarap, peynir, mayonez, reçel, bal, kumaş, yağlar, tütsülenmiş balık, kurutulmuş ürünler ve şuruplara uygular.",
   "config.artisanMultiplier.name": "Zanaat çarpanı",
-  "config.artisanMultiplier.tooltip": "Zanaat ürünleri ve şuruplar için satış fiyatı çarpanı. Kategori modu ve Zanaat ürünleri etkinken düzenlenebilir."
+  "config.artisanMultiplier.tooltip": "Zanaat ürünleri ve şuruplar için satış fiyatı çarpanı. Kategori modu ve Zanaat ürünleri etkinken düzenlenebilir.",
+  "config.section.hotkeys": "Kısayol tuşları",
+  "config.includeKey.name": "Eldekini dahil et",
+  "config.includeKey.tooltip": "Elindeki eşyayı dahil eder; etkin kategoriler dışında olsa bile satış fiyatını çarpar.",
+  "config.excludeKey.name": "Eldekini hariç tut",
+  "config.excludeKey.tooltip": "Elindeki eşyayı hariç tutar; satış fiyatını orijinal halinde bırakır.",
+  "config.clearRulesKey.name": "Kuralları temizle",
+  "config.clearRulesKey.tooltip": "Tüm özel dahil etme ve hariç tutma kurallarını temizler.",
+  "hud.holdItem": "Önce eline bir eşya al.",
+  "hud.hostControlled": "Fiyatlar çok oyunculu sunucu sahibi tarafından yönetiliyor.",
+  "hud.included": "Dahil edildi: {{item}} ({{multiplier}}).",
+  "hud.alreadyIncluded": "{{item}} zaten çarpılıyor ({{multiplier}}).",
+  "hud.excluded": "Hariç tutuldu: {{item}} (orijinal fiyat).",
+  "hud.alreadyExcluded": "{{item}} zaten orijinal fiyatta.",
+  "hud.rulesCleared": "Özel kurallar temizlendi ({{count}}).",
+  "hud.rulesAlreadyEmpty": "Temizlenecek özel kural yok."
 }

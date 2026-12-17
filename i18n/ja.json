@@ -1,5 +1,7 @@
 {
   "config.section.general": "一般",
+  "config.section.general.farmhand": "一般（ホスト）",
+  "config.section.general.farmhand.tooltip": "マルチプレイのホストと同期中です。ここでは読み取り専用で、ローカルの config.json は変更されません。",
   "config.section.categories": "カテゴリ",
   "config.multiplier.name": "全体の倍率",
   "config.multiplier.tooltip": "有効なアイテムの最終販売価格に倍率をかけます（x0.25〜x10）。カテゴリ別モードがオフのときのみ有効。",
@@ -16,5 +18,20 @@
   "config.artisan.name": "加工品",
   "config.artisan.tooltip": "ワイン、チーズ、マヨネーズ、ジャム、ハチミツ、布、オイル、燻製魚、乾燥品、シロップ類に倍率を適用します。",
   "config.artisanMultiplier.name": "加工品の倍率",
-  "config.artisanMultiplier.tooltip": "加工品とシロップ類の販売価格倍率。カテゴリ別モードと加工品がオンのとき編集できます。"
+  "config.artisanMultiplier.tooltip": "加工品とシロップ類の販売価格倍率。カテゴリ別モードと加工品がオンのとき編集できます。",
+  "config.section.hotkeys": "ホットキー",
+  "config.includeKey.name": "手持ちを含める",
+  "config.includeKey.tooltip": "手に持っているアイテムを含め、有効なカテゴリ外でも販売価格に倍率を適用します。",
+  "config.excludeKey.name": "手持ちを除外",
+  "config.excludeKey.tooltip": "手に持っているアイテムを除外し、販売価格をバニラ価格のままにします。",
+  "config.clearRulesKey.name": "ルールを消去",
+  "config.clearRulesKey.tooltip": "カスタムの含める・除外ルールをすべて消去します。",
+  "hud.holdItem": "先にアイテムを手に持ってください。",
+  "hud.hostControlled": "価格はマルチプレイのホストによって管理されています。",
+  "hud.included": "{{item}} を含めました（{{multiplier}}）。",
+  "hud.alreadyIncluded": "{{item}} はすでに倍率対象です（{{multiplier}}）。",
+  "hud.excluded": "{{item}} を除外しました（バニラ価格）。",
+  "hud.alreadyExcluded": "{{item}} はすでにバニラ価格です。",
+  "hud.rulesCleared": "カスタムルールを消去しました（{{count}}）。",
+  "hud.rulesAlreadyEmpty": "消去するカスタムルールはありません。"
 }

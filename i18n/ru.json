@@ -1,5 +1,7 @@
 {
   "config.section.general": "Общие",
+  "config.section.general.farmhand": "Общие (хост)",
+  "config.section.general.farmhand.tooltip": "Синхронизировано с хостом. Настройки доступны только для просмотра, ваш локальный config.json не изменится.",
   "config.section.categories": "Категории",
   "config.multiplier.name": "Общий множитель",
   "config.multiplier.tooltip": "Умножает итоговую цену продажи выбранных товаров (от x0.25 до x10). Активен только когда отключён режим по категориям.",
@@ -16,5 +18,20 @@
   "config.artisan.name": "Товары производства",
   "config.artisan.tooltip": "Применяет множитель к вину, сыру, майонезу, джему, мёду, ткани, маслам, копчёной рыбе, сушёным товарам и сиропам.",
   "config.artisanMultiplier.name": "Множ. ремесла",
-  "config.artisanMultiplier.tooltip": "Множитель цены продажи товаров производства и сиропов. Доступен, когда включены режим по категориям и Товары производства."
+  "config.artisanMultiplier.tooltip": "Множитель цены продажи товаров производства и сиропов. Доступен, когда включены режим по категориям и Товары производства.",
+  "config.section.hotkeys": "Горячие клавиши",
+  "config.includeKey.name": "Включить предмет",
+  "config.includeKey.tooltip": "Включает предмет в руках, чтобы умножать его цену продажи (даже вне активных категорий).",
+  "config.excludeKey.name": "Исключить предмет",
+  "config.excludeKey.tooltip": "Исключает предмет в руках, чтобы оставить обычную цену продажи.",
+  "config.clearRulesKey.name": "Очистить правила",
+  "config.clearRulesKey.tooltip": "Удаляет все пользовательские правила включения и исключения.",
+  "hud.holdItem": "Сначала возьмите предмет в руки.",
+  "hud.hostControlled": "Ценами управляет хост мультиплеера.",
+  "hud.included": "Включено: {{item}} ({{multiplier}}).",
+  "hud.alreadyIncluded": "Для {{item}} уже действует множитель ({{multiplier}}).",
+  "hud.excluded": "Исключено: {{item}} (обычная цена).",
+  "hud.alreadyExcluded": "У {{item}} уже обычная цена.",
+  "hud.rulesCleared": "Пользовательские правила очищены ({{count}}).",
+  "hud.rulesAlreadyEmpty": "Нет пользовательских правил для очистки."
 }

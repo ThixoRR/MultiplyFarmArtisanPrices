@@ -1,5 +1,7 @@
 {
   "config.section.general": "常规",
+  "config.section.general.farmhand": "常规（主机）",
+  "config.section.general.farmhand.tooltip": "已与多人联机主机同步。此处为只读状态，不会修改你的本地 config.json。",
   "config.section.categories": "分类",
   "config.multiplier.name": "全局倍率",
   "config.multiplier.tooltip": "将已启用物品的最终售价乘以该倍率（x0.25 到 x10）。仅在关闭分类模式时可用。",
@@ -16,5 +18,20 @@
   "config.artisan.name": "工匠物品",
   "config.artisan.tooltip": "对果酒、奶酪、蛋黄酱、果酱、蜂蜜、布料、油类、熏鱼、干制食品和糖浆应用倍率。",
   "config.artisanMultiplier.name": "工匠物品倍率",
-  "config.artisanMultiplier.tooltip": "工匠物品和糖浆的售价倍率。启用按分类设置倍率和工匠物品时可调整。"
+  "config.artisanMultiplier.tooltip": "工匠物品和糖浆的售价倍率。启用按分类设置倍率和工匠物品时可调整。",
+  "config.section.hotkeys": "快捷键",
+  "config.includeKey.name": "包含手持物品",
+  "config.includeKey.tooltip": "包含当前手持物品，使其即使不在已启用分类中也会应用售价倍率。",
+  "config.excludeKey.name": "排除手持物品",
+  "config.excludeKey.tooltip": "排除当前手持物品，使其保持原版售价。",
+  "config.clearRulesKey.name": "清除自定义规则",
+  "config.clearRulesKey.tooltip": "清除所有自定义包含和排除规则。",
+  "hud.holdItem": "请先手持一个物品。",
+  "hud.hostControlled": "售价设置由联机主机控制。",
+  "hud.included": "已包含 {{item}}（{{multiplier}}）。",
+  "hud.alreadyIncluded": "{{item}} 已在倍率范围内（{{multiplier}}）。",
+  "hud.excluded": "已排除 {{item}}（原版售价）。",
+  "hud.alreadyExcluded": "{{item}} 当前已是原版售价。",
+  "hud.rulesCleared": "已清除自定义规则（{{count}}）。",
+  "hud.rulesAlreadyEmpty": "没有可清除的自定义规则。"
 }
