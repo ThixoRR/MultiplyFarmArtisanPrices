@@ -20,16 +20,19 @@ namespace MultiplyFarmArtisanPrices
         private const string SyncConfigMessageType = "SyncConfig";
         private const string RequestConfigMessageType = "RequestConfig";
 
-        private const string UseCategoryMultipliersFieldId = "UseCategoryMultipliers";
         private const string IncludeCropsFieldId = "IncludeCrops";
         private const string IncludeAnimalProductsFieldId = "IncludeAnimalProducts";
         private const string IncludeArtisanGoodsFieldId = "IncludeArtisanGoods";
+        private const string IncludeForageFieldId = "IncludeForage";
+        private const string IncludeFishPondRoeFieldId = "IncludeFishPondRoe";
 
-        // Vanilla farm/animal items whose internal Category does not match standard crop/animal categories.
+        // Vanilla farm/animal/pond items whose internal Category does not match standard crop/animal/artisan categories.
         private const string SweetGemBerryId = "(O)417";
         private const string CoffeeBeanId = "(O)433";
         private const string TruffleId = "(O)430";
         private const string DinosaurEggId = "(O)107";
+        private const string RoeId = "(O)812";
+        private const string SquidInkId = "(O)814";
 
         private static ModConfig LocalConfig = new();
         private static ModConfig? SyncedHostConfig;
@@ -42,9 +45,12 @@ namespace MultiplyFarmArtisanPrices
 
         // Live draft toggle state used inside GMCM to enable/lock sliders immediately before saving.
         private bool DraftUseCategoryMultipliers;
+        private bool DraftUseYearScaling;
         private bool DraftIncludeCrops;
         private bool DraftIncludeAnimalProducts;
         private bool DraftIncludeArtisanGoods;
+        private bool DraftIncludeForage;
+        private bool DraftIncludeFishPondRoe;
 
         private static bool IsHostSynced =>
             Context.IsWorldReady && !Context.IsMainPlayer && SyncedHostConfig is not null;
@@ -57,7 +63,9 @@ namespace MultiplyFarmArtisanPrices
             None,
             Crops,
             AnimalProducts,
-            ArtisanGoods
+            ArtisanGoods,
+            Forage,
+            FishPondRoe
         }
 
         private enum MatchReason
@@ -73,12 +81,20 @@ namespace MultiplyFarmArtisanPrices
         {
             public float PriceMultiplier { get; set; } = 2.0f;
             public bool UseCategoryMultipliers { get; set; }
+            public bool UseYearScaling { get; set; }
+            public float Year1Multiplier { get; set; } = 2.5f;
+            public float Year2Multiplier { get; set; } = 1.75f;
+            public float Year3PlusMultiplier { get; set; } = 1.0f;
             public bool IncludeCrops { get; set; } = true;
             public float CropsMultiplier { get; set; } = 2.0f;
             public bool IncludeAnimalProducts { get; set; } = true;
             public float AnimalProductsMultiplier { get; set; } = 2.0f;
             public bool IncludeArtisanGoods { get; set; } = true;
             public float ArtisanGoodsMultiplier { get; set; } = 2.0f;
+            public bool IncludeForage { get; set; }
+            public float ForageMultiplier { get; set; } = 2.0f;
+            public bool IncludeFishPondRoe { get; set; }
+            public float FishPondRoeMultiplier { get; set; } = 2.0f;
             public List<string> IncludeItemIds { get; set; } = new();
             public List<string> ExcludeItemIds { get; set; } = new();
 
@@ -88,12 +104,20 @@ namespace MultiplyFarmArtisanPrices
                 {
                     PriceMultiplier = config.PriceMultiplier,
                     UseCategoryMultipliers = config.UseCategoryMultipliers,
+                    UseYearScaling = config.UseYearScaling,
+                    Year1Multiplier = config.Year1Multiplier,
+                    Year2Multiplier = config.Year2Multiplier,
+                    Year3PlusMultiplier = config.Year3PlusMultiplier,
                     IncludeCrops = config.IncludeCrops,
                     CropsMultiplier = config.CropsMultiplier,
                     IncludeAnimalProducts = config.IncludeAnimalProducts,
                     AnimalProductsMultiplier = config.AnimalProductsMultiplier,
                     IncludeArtisanGoods = config.IncludeArtisanGoods,
                     ArtisanGoodsMultiplier = config.ArtisanGoodsMultiplier,
+                    IncludeForage = config.IncludeForage,
+                    ForageMultiplier = config.ForageMultiplier,
+                    IncludeFishPondRoe = config.IncludeFishPondRoe,
+                    FishPondRoeMultiplier = config.FishPondRoeMultiplier,
                     IncludeItemIds = new List<string>(config.IncludeItemIds),
                     ExcludeItemIds = new List<string>(config.ExcludeItemIds)
                 };
@@ -105,12 +129,20 @@ namespace MultiplyFarmArtisanPrices
                 {
                     PriceMultiplier = this.PriceMultiplier,
                     UseCategoryMultipliers = this.UseCategoryMultipliers,
+                    UseYearScaling = this.UseYearScaling,
+                    Year1Multiplier = this.Year1Multiplier,
+                    Year2Multiplier = this.Year2Multiplier,
+                    Year3PlusMultiplier = this.Year3PlusMultiplier,
                     IncludeCrops = this.IncludeCrops,
                     CropsMultiplier = this.CropsMultiplier,
                     IncludeAnimalProducts = this.IncludeAnimalProducts,
                     AnimalProductsMultiplier = this.AnimalProductsMultiplier,
                     IncludeArtisanGoods = this.IncludeArtisanGoods,
                     ArtisanGoodsMultiplier = this.ArtisanGoodsMultiplier,
+                    IncludeForage = this.IncludeForage,
+                    ForageMultiplier = this.ForageMultiplier,
+                    IncludeFishPondRoe = this.IncludeFishPondRoe,
+                    FishPondRoeMultiplier = this.FishPondRoeMultiplier,
                     IncludeHeldItemKey = localFallback.IncludeHeldItemKey,
                     ExcludeHeldItemKey = localFallback.ExcludeHeldItemKey,
                     ClearRulesKey = localFallback.ClearRulesKey,
@@ -150,6 +182,7 @@ namespace MultiplyFarmArtisanPrices
 
             helper.Events.GameLoop.GameLaunched += this.OnGameLaunched;
             helper.Events.GameLoop.SaveLoaded += this.OnSaveLoaded;
+            helper.Events.GameLoop.DayStarted += this.OnDayStarted;
             helper.Events.GameLoop.ReturnedToTitle += this.OnReturnedToTitle;
             helper.Events.Input.ButtonsChanged += this.OnButtonsChanged;
             helper.Events.Multiplayer.PeerConnected += this.OnPeerConnected;
@@ -167,7 +200,7 @@ namespace MultiplyFarmArtisanPrices
             );
             helper.ConsoleCommands.Add(
                 "mfap_set",
-                "Updates multipliers. Usage: mfap_set <value> | mfap_set <crops|animal|artisan> <value> | mfap_set global",
+                "Updates multipliers. Usage: mfap_set <value> | mfap_set <crops|animal|artisan|forage|roe> <value> | mfap_set year [1|2|3 <val> | <y1> <y2> <y3>] | mfap_set global",
                 this.OnSetCommand
             );
             helper.ConsoleCommands.Add(
@@ -209,7 +242,49 @@ namespace MultiplyFarmArtisanPrices
                     if (!IsHostSynced)
                         LocalConfig.PriceMultiplier = ClampMultiplier(value);
                 },
-                isEnabled: () => !IsHostSynced && !this.DraftUseCategoryMultipliers,
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && !this.DraftUseCategoryMultipliers,
+                formatValue: FormatMultiplier,
+                min: MinMultiplier,
+                max: MaxMultiplier,
+                step: MultiplierStep
+            );
+
+            var year1Slider = new ConditionalMultiplierSlider(
+                getSavedValue: () => ActiveConfig.Year1Multiplier,
+                setSavedValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.Year1Multiplier = ClampMultiplier(value);
+                },
+                isEnabled: () => !IsHostSynced && this.DraftUseYearScaling,
+                formatValue: FormatMultiplier,
+                min: MinMultiplier,
+                max: MaxMultiplier,
+                step: MultiplierStep
+            );
+
+            var year2Slider = new ConditionalMultiplierSlider(
+                getSavedValue: () => ActiveConfig.Year2Multiplier,
+                setSavedValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.Year2Multiplier = ClampMultiplier(value);
+                },
+                isEnabled: () => !IsHostSynced && this.DraftUseYearScaling,
+                formatValue: FormatMultiplier,
+                min: MinMultiplier,
+                max: MaxMultiplier,
+                step: MultiplierStep
+            );
+
+            var year3PlusSlider = new ConditionalMultiplierSlider(
+                getSavedValue: () => ActiveConfig.Year3PlusMultiplier,
+                setSavedValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.Year3PlusMultiplier = ClampMultiplier(value);
+                },
+                isEnabled: () => !IsHostSynced && this.DraftUseYearScaling,
                 formatValue: FormatMultiplier,
                 min: MinMultiplier,
                 max: MaxMultiplier,
@@ -223,7 +298,7 @@ namespace MultiplyFarmArtisanPrices
                     if (!IsHostSynced)
                         LocalConfig.CropsMultiplier = ClampMultiplier(value);
                 },
-                isEnabled: () => !IsHostSynced && this.DraftUseCategoryMultipliers && this.DraftIncludeCrops,
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && this.DraftUseCategoryMultipliers && this.DraftIncludeCrops,
                 formatValue: FormatMultiplier,
                 min: MinMultiplier,
                 max: MaxMultiplier,
@@ -237,7 +312,7 @@ namespace MultiplyFarmArtisanPrices
                     if (!IsHostSynced)
                         LocalConfig.AnimalProductsMultiplier = ClampMultiplier(value);
                 },
-                isEnabled: () => !IsHostSynced && this.DraftUseCategoryMultipliers && this.DraftIncludeAnimalProducts,
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && this.DraftUseCategoryMultipliers && this.DraftIncludeAnimalProducts,
                 formatValue: FormatMultiplier,
                 min: MinMultiplier,
                 max: MaxMultiplier,
@@ -251,11 +326,73 @@ namespace MultiplyFarmArtisanPrices
                     if (!IsHostSynced)
                         LocalConfig.ArtisanGoodsMultiplier = ClampMultiplier(value);
                 },
-                isEnabled: () => !IsHostSynced && this.DraftUseCategoryMultipliers && this.DraftIncludeArtisanGoods,
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && this.DraftUseCategoryMultipliers && this.DraftIncludeArtisanGoods,
                 formatValue: FormatMultiplier,
                 min: MinMultiplier,
                 max: MaxMultiplier,
                 step: MultiplierStep
+            );
+
+            var forageSlider = new ConditionalMultiplierSlider(
+                getSavedValue: () => ActiveConfig.ForageMultiplier,
+                setSavedValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.ForageMultiplier = ClampMultiplier(value);
+                },
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && this.DraftUseCategoryMultipliers && this.DraftIncludeForage,
+                formatValue: FormatMultiplier,
+                min: MinMultiplier,
+                max: MaxMultiplier,
+                step: MultiplierStep
+            );
+
+            var roeSlider = new ConditionalMultiplierSlider(
+                getSavedValue: () => ActiveConfig.FishPondRoeMultiplier,
+                setSavedValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.FishPondRoeMultiplier = ClampMultiplier(value);
+                },
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && this.DraftUseCategoryMultipliers && this.DraftIncludeFishPondRoe,
+                formatValue: FormatMultiplier,
+                min: MinMultiplier,
+                max: MaxMultiplier,
+                step: MultiplierStep
+            );
+
+            var yearScalingCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftUseYearScaling,
+                setDraftValue: value =>
+                {
+                    this.DraftUseYearScaling = value;
+                    if (value)
+                        this.DraftUseCategoryMultipliers = false;
+                },
+                syncDraftFromSaved: () => this.DraftUseYearScaling = ActiveConfig.UseYearScaling,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.UseYearScaling = this.DraftUseYearScaling;
+                },
+                isEnabled: () => !IsHostSynced
+            );
+
+            var categoryModeCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftUseCategoryMultipliers,
+                setDraftValue: value =>
+                {
+                    this.DraftUseCategoryMultipliers = value;
+                    if (value)
+                        this.DraftUseYearScaling = false;
+                },
+                syncDraftFromSaved: () => this.DraftUseCategoryMultipliers = ActiveConfig.UseCategoryMultipliers,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.UseCategoryMultipliers = this.DraftUseCategoryMultipliers;
+                },
+                isEnabled: () => !IsHostSynced
             );
 
             configMenu.Register(
@@ -293,9 +430,6 @@ namespace MultiplyFarmArtisanPrices
 
                     switch (fieldId)
                     {
-                        case UseCategoryMultipliersFieldId:
-                            this.DraftUseCategoryMultipliers = boolValue;
-                            break;
                         case IncludeCropsFieldId:
                             this.DraftIncludeCrops = boolValue;
                             break;
@@ -304,6 +438,12 @@ namespace MultiplyFarmArtisanPrices
                             break;
                         case IncludeArtisanGoodsFieldId:
                             this.DraftIncludeArtisanGoods = boolValue;
+                            break;
+                        case IncludeForageFieldId:
+                            this.DraftIncludeForage = boolValue;
+                            break;
+                        case IncludeFishPondRoeFieldId:
+                            this.DraftIncludeFishPondRoe = boolValue;
                             break;
                     }
                 }
@@ -327,22 +467,49 @@ namespace MultiplyFarmArtisanPrices
                 onMenuOpenedExtra: this.SyncDraftTogglesFromConfig
             );
 
-            configMenu.AddBoolOption(
+            configMenu.AddSectionTitle(
                 mod: this.ModManifest,
-                name: () => this.Helper.Translation.Get("config.useCategoryMultipliers.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.useCategoryMultipliers.tooltip").ToString(),
-                getValue: () => ActiveConfig.UseCategoryMultipliers,
-                setValue: value =>
-                {
-                    if (!IsHostSynced)
-                        LocalConfig.UseCategoryMultipliers = value;
-                },
-                fieldId: UseCategoryMultipliersFieldId
+                text: () => this.Helper.Translation.Get("config.section.yearScaling").ToString()
+            );
+
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                yearScalingCheckbox,
+                name: () => this.Helper.Translation.Get("config.useYearScaling.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.useYearScaling.tooltip").ToString()
+            );
+
+            this.RegisterConditionalSlider(
+                configMenu,
+                year1Slider,
+                name: () => this.Helper.Translation.Get("config.year1Multiplier.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.year1Multiplier.tooltip").ToString()
+            );
+
+            this.RegisterConditionalSlider(
+                configMenu,
+                year2Slider,
+                name: () => this.Helper.Translation.Get("config.year2Multiplier.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.year2Multiplier.tooltip").ToString()
+            );
+
+            this.RegisterConditionalSlider(
+                configMenu,
+                year3PlusSlider,
+                name: () => this.Helper.Translation.Get("config.year3PlusMultiplier.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.year3PlusMultiplier.tooltip").ToString()
             );
 
             configMenu.AddSectionTitle(
                 mod: this.ModManifest,
                 text: () => this.Helper.Translation.Get("config.section.categories").ToString()
+            );
+
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                categoryModeCheckbox,
+                name: () => this.Helper.Translation.Get("config.useCategoryMultipliers.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.useCategoryMultipliers.tooltip").ToString()
             );
 
             configMenu.AddBoolOption(
@@ -405,6 +572,46 @@ namespace MultiplyFarmArtisanPrices
                 tooltip: () => this.Helper.Translation.Get("config.artisanMultiplier.tooltip").ToString()
             );
 
+            configMenu.AddBoolOption(
+                mod: this.ModManifest,
+                name: () => this.Helper.Translation.Get("config.forage.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.forage.tooltip").ToString(),
+                getValue: () => ActiveConfig.IncludeForage,
+                setValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeForage = value;
+                },
+                fieldId: IncludeForageFieldId
+            );
+
+            this.RegisterConditionalSlider(
+                configMenu,
+                forageSlider,
+                name: () => this.Helper.Translation.Get("config.forageMultiplier.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.forageMultiplier.tooltip").ToString()
+            );
+
+            configMenu.AddBoolOption(
+                mod: this.ModManifest,
+                name: () => this.Helper.Translation.Get("config.roe.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.roe.tooltip").ToString(),
+                getValue: () => ActiveConfig.IncludeFishPondRoe,
+                setValue: value =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeFishPondRoe = value;
+                },
+                fieldId: IncludeFishPondRoeFieldId
+            );
+
+            this.RegisterConditionalSlider(
+                configMenu,
+                roeSlider,
+                name: () => this.Helper.Translation.Get("config.roeMultiplier.name").ToString(),
+                tooltip: () => this.Helper.Translation.Get("config.roeMultiplier.tooltip").ToString()
+            );
+
             configMenu.AddSectionTitle(
                 mod: this.ModManifest,
                 text: () => this.Helper.Translation.Get("config.section.hotkeys").ToString()
@@ -445,6 +652,26 @@ namespace MultiplyFarmArtisanPrices
                         LocalConfig.ClearRulesKey = value;
                 }
             );
+        }
+
+        private void OnDayStarted(object? sender, DayStartedEventArgs e)
+        {
+            ModConfig active = ActiveConfig;
+            if (!active.UseYearScaling || Game1.dayOfMonth != 1 || Game1.season != Season.Spring)
+                return;
+
+            if (Game1.year != 2 && Game1.year != 3)
+                return;
+
+            float previous = GetYearMultiplier(active, Game1.year - 1);
+            float current = GetYearMultiplier(active, Game1.year);
+            if (Math.Abs(previous - current) < 0.0001f)
+                return;
+
+            this.ShowHudMessage(
+                this.Helper.Translation.Get("hud.yearChanged", new { year = Game1.year, multiplier = FormatMultiplier(current) }).ToString()
+            );
+            this.Monitor.Log($"Year {Game1.year} started: year-scaling sell multiplier updated to {FormatMultiplier(current)}.", LogLevel.Info);
         }
 
         private void OnButtonsChanged(object? sender, ButtonsChangedEventArgs e)
@@ -515,7 +742,7 @@ namespace MultiplyFarmArtisanPrices
 
             string appliedText = afterUnexclude is not null
                 ? FormatMultiplier(afterUnexclude.Value)
-                : FormatMultiplier(LocalConfig.PriceMultiplier);
+                : FormatMultiplier(ResolveMultiplierForGroup(LocalConfig, ProductGroup.None));
 
             this.ShowHudMessage(
                 this.Helper.Translation.Get("hud.included", new { item = displayName, multiplier = appliedText }).ToString()
@@ -749,13 +976,34 @@ namespace MultiplyFarmArtisanPrices
             );
         }
 
+        private void RegisterConditionalCheckbox(
+            IGenericModConfigMenuApi configMenu,
+            ConditionalCheckbox checkbox,
+            Func<string> name,
+            Func<string> tooltip
+        )
+        {
+            configMenu.AddComplexOption(
+                mod: this.ModManifest,
+                name: name,
+                tooltip: tooltip,
+                draw: checkbox.Draw,
+                beforeMenuOpened: checkbox.OnMenuOpened,
+                beforeSave: checkbox.OnBeforeSave,
+                afterReset: checkbox.OnAfterReset
+            );
+        }
+
         private void SyncDraftTogglesFromConfig()
         {
             ModConfig active = ActiveConfig;
             this.DraftUseCategoryMultipliers = active.UseCategoryMultipliers;
+            this.DraftUseYearScaling = active.UseYearScaling;
             this.DraftIncludeCrops = active.IncludeCrops;
             this.DraftIncludeAnimalProducts = active.IncludeAnimalProducts;
             this.DraftIncludeArtisanGoods = active.IncludeArtisanGoods;
+            this.DraftIncludeForage = active.IncludeForage;
+            this.DraftIncludeFishPondRoe = active.IncludeFishPondRoe;
         }
 
         private void OnStatusCommand(string command, string[] args)
@@ -800,10 +1048,11 @@ namespace MultiplyFarmArtisanPrices
                 MatchReason.Excluded => "Blacklist (ExcludeItemIds)",
                 _ => "Not matched"
             };
+            string yearNote = ActiveConfig.UseYearScaling ? $" (Year {GetCurrentGameYear()} scaling)" : string.Empty;
 
             this.Monitor.Log(
                 $"Item: {held.DisplayName} ({held.Name}) | ID: {held.QualifiedItemId} (ItemId: {held.ItemId}) | Category: {held.Category} | " +
-                $"Group: {group} | Match: {reasonText} | Effective multiplier: {multiplierText} | Vanilla sell price: {vanillaPrice}g -> Final: {finalPrice}g",
+                $"Group: {group} | Match: {reasonText} | Effective multiplier: {multiplierText}{yearNote} | Vanilla sell price: {vanillaPrice}g -> Final: {finalPrice}g",
                 LogLevel.Info
             );
 
@@ -820,6 +1069,16 @@ namespace MultiplyFarmArtisanPrices
             if (args.Length == 1 && args[0].Equals("global", StringComparison.OrdinalIgnoreCase))
             {
                 LocalConfig.UseCategoryMultipliers = false;
+                LocalConfig.UseYearScaling = false;
+                this.SaveAndBroadcastLocalConfig();
+                this.LogCurrentStatus(LogLevel.Info);
+                return;
+            }
+
+            if (args.Length == 1 && args[0].Equals("year", StringComparison.OrdinalIgnoreCase))
+            {
+                LocalConfig.UseYearScaling = true;
+                LocalConfig.UseCategoryMultipliers = false;
                 this.SaveAndBroadcastLocalConfig();
                 this.LogCurrentStatus(LogLevel.Info);
                 return;
@@ -828,6 +1087,53 @@ namespace MultiplyFarmArtisanPrices
             if (args.Length == 1 && TryParseMultiplier(args[0], out float globalValue))
             {
                 LocalConfig.PriceMultiplier = ClampMultiplier(globalValue);
+                LocalConfig.UseCategoryMultipliers = false;
+                LocalConfig.UseYearScaling = false;
+                this.SaveAndBroadcastLocalConfig();
+                this.LogCurrentStatus(LogLevel.Info);
+                return;
+            }
+
+            if (args.Length == 3 && args[0].Equals("year", StringComparison.OrdinalIgnoreCase) && TryParseMultiplier(args[2], out float yearValue))
+            {
+                float clamped = ClampMultiplier(yearValue);
+                switch (args[1].ToLowerInvariant())
+                {
+                    case "1":
+                    case "y1":
+                        LocalConfig.Year1Multiplier = clamped;
+                        break;
+                    case "2":
+                    case "y2":
+                        LocalConfig.Year2Multiplier = clamped;
+                        break;
+                    case "3":
+                    case "3+":
+                    case "y3":
+                    case "y3+":
+                        LocalConfig.Year3PlusMultiplier = clamped;
+                        break;
+                    default:
+                        this.Monitor.Log("Unknown year tier. Use '1', '2', or '3'.", LogLevel.Warn);
+                        return;
+                }
+
+                LocalConfig.UseYearScaling = true;
+                LocalConfig.UseCategoryMultipliers = false;
+                this.SaveAndBroadcastLocalConfig();
+                this.LogCurrentStatus(LogLevel.Info);
+                return;
+            }
+
+            if (args.Length == 4 && args[0].Equals("year", StringComparison.OrdinalIgnoreCase) &&
+                TryParseMultiplier(args[1], out float y1) &&
+                TryParseMultiplier(args[2], out float y2) &&
+                TryParseMultiplier(args[3], out float y3))
+            {
+                LocalConfig.Year1Multiplier = ClampMultiplier(y1);
+                LocalConfig.Year2Multiplier = ClampMultiplier(y2);
+                LocalConfig.Year3PlusMultiplier = ClampMultiplier(y3);
+                LocalConfig.UseYearScaling = true;
                 LocalConfig.UseCategoryMultipliers = false;
                 this.SaveAndBroadcastLocalConfig();
                 this.LogCurrentStatus(LogLevel.Info);
@@ -849,19 +1155,29 @@ namespace MultiplyFarmArtisanPrices
                     case "artisan":
                         LocalConfig.ArtisanGoodsMultiplier = clamped;
                         break;
+                    case "forage":
+                    case "mushrooms":
+                        LocalConfig.ForageMultiplier = clamped;
+                        break;
+                    case "roe":
+                    case "pond":
+                    case "fishpond":
+                        LocalConfig.FishPondRoeMultiplier = clamped;
+                        break;
                     default:
-                        this.Monitor.Log("Unknown category. Use 'crops', 'animal', or 'artisan'.", LogLevel.Warn);
+                        this.Monitor.Log("Unknown category. Use 'crops', 'animal', 'artisan', 'forage', or 'roe'.", LogLevel.Warn);
                         return;
                 }
 
                 LocalConfig.UseCategoryMultipliers = true;
+                LocalConfig.UseYearScaling = false;
                 this.SaveAndBroadcastLocalConfig();
                 this.LogCurrentStatus(LogLevel.Info);
                 return;
             }
 
             this.Monitor.Log(
-                $"Usage: mfap_set <{MinMultiplier:0.##}-{MaxMultiplier:0.##}> | mfap_set <crops|animal|artisan> <{MinMultiplier:0.##}-{MaxMultiplier:0.##}> | mfap_set global",
+                $"Usage: mfap_set <{MinMultiplier:0.##}-{MaxMultiplier:0.##}> | mfap_set <crops|animal|artisan|forage|roe> <val> | mfap_set year [1|2|3 <val> | <y1> <y2> <y3>] | mfap_set global",
                 LogLevel.Info
             );
         }
@@ -1026,12 +1342,25 @@ namespace MultiplyFarmArtisanPrices
             string source = this.GetConfigSourceLabel();
             string rulesSummary = $"Rules: +{ActiveIncludeMatcher.RuleCount} / -{ActiveExcludeMatcher.RuleCount}";
 
-            if (active.UseCategoryMultipliers)
+            if (active.UseYearScaling)
+            {
+                int currentYear = GetCurrentGameYear();
+                float currentMult = GetYearMultiplier(active, currentYear);
+                this.Monitor.Log(
+                    $"Active ({source}, year scaling — Year {currentYear}: {FormatMultiplier(currentMult)}) " +
+                    $"[Y1: {FormatMultiplier(active.Year1Multiplier)}, Y2: {FormatMultiplier(active.Year2Multiplier)}, Y3+: {FormatMultiplier(active.Year3PlusMultiplier)}] " +
+                    $"(Crops: {active.IncludeCrops}, Animal: {active.IncludeAnimalProducts}, Artisan: {active.IncludeArtisanGoods}, Forage: {active.IncludeForage}, Roe: {active.IncludeFishPondRoe}) | {rulesSummary}.",
+                    level
+                );
+            }
+            else if (active.UseCategoryMultipliers)
             {
                 this.Monitor.Log(
                     $"Active ({source}, per-category mode) — Crops: {(active.IncludeCrops ? FormatMultiplier(active.CropsMultiplier) : "off")}, " +
                     $"Animal: {(active.IncludeAnimalProducts ? FormatMultiplier(active.AnimalProductsMultiplier) : "off")}, " +
-                    $"Artisan: {(active.IncludeArtisanGoods ? FormatMultiplier(active.ArtisanGoodsMultiplier) : "off")} | {rulesSummary}.",
+                    $"Artisan: {(active.IncludeArtisanGoods ? FormatMultiplier(active.ArtisanGoodsMultiplier) : "off")}, " +
+                    $"Forage: {(active.IncludeForage ? FormatMultiplier(active.ForageMultiplier) : "off")}, " +
+                    $"Roe: {(active.IncludeFishPondRoe ? FormatMultiplier(active.FishPondRoeMultiplier) : "off")} | {rulesSummary}.",
                     level
                 );
             }
@@ -1039,7 +1368,7 @@ namespace MultiplyFarmArtisanPrices
             {
                 this.Monitor.Log(
                     $"Active ({source}, global mode) — Multiplier: {FormatMultiplier(active.PriceMultiplier)} " +
-                    $"(Crops: {active.IncludeCrops}, Animal: {active.IncludeAnimalProducts}, Artisan: {active.IncludeArtisanGoods}) | {rulesSummary}.",
+                    $"(Crops: {active.IncludeCrops}, Animal: {active.IncludeAnimalProducts}, Artisan: {active.IncludeArtisanGoods}, Forage: {active.IncludeForage}, Roe: {active.IncludeFishPondRoe}) | {rulesSummary}.",
                     level
                 );
             }
@@ -1093,37 +1422,64 @@ namespace MultiplyFarmArtisanPrices
                 return null;
             }
 
-            float? categoryMultiplier = group switch
+            bool categoryEnabled = group switch
             {
-                ProductGroup.Crops when config.IncludeCrops
-                    => config.UseCategoryMultipliers ? config.CropsMultiplier : config.PriceMultiplier,
-                ProductGroup.AnimalProducts when config.IncludeAnimalProducts
-                    => config.UseCategoryMultipliers ? config.AnimalProductsMultiplier : config.PriceMultiplier,
-                ProductGroup.ArtisanGoods when config.IncludeArtisanGoods
-                    => config.UseCategoryMultipliers ? config.ArtisanGoodsMultiplier : config.PriceMultiplier,
-                _ => null
+                ProductGroup.Crops => config.IncludeCrops,
+                ProductGroup.AnimalProducts => config.IncludeAnimalProducts,
+                ProductGroup.ArtisanGoods => config.IncludeArtisanGoods,
+                ProductGroup.Forage => config.IncludeForage,
+                ProductGroup.FishPondRoe => config.IncludeFishPondRoe,
+                _ => false
             };
 
-            if (categoryMultiplier is not null)
+            if (categoryEnabled)
             {
                 reason = MatchReason.Category;
-                return categoryMultiplier;
+                return ResolveMultiplierForGroup(config, group);
             }
 
             if (ActiveIncludeMatcher.Matches(item))
             {
                 reason = MatchReason.Whitelist;
-                return group switch
-                {
-                    ProductGroup.Crops when config.UseCategoryMultipliers => config.CropsMultiplier,
-                    ProductGroup.AnimalProducts when config.UseCategoryMultipliers => config.AnimalProductsMultiplier,
-                    ProductGroup.ArtisanGoods when config.UseCategoryMultipliers => config.ArtisanGoodsMultiplier,
-                    _ => config.PriceMultiplier
-                };
+                return ResolveMultiplierForGroup(config, group);
             }
 
             reason = MatchReason.None;
             return null;
+        }
+
+        private static float ResolveMultiplierForGroup(ModConfig config, ProductGroup group)
+        {
+            if (config.UseYearScaling)
+                return GetYearMultiplier(config, GetCurrentGameYear());
+
+            if (!config.UseCategoryMultipliers)
+                return config.PriceMultiplier;
+
+            return group switch
+            {
+                ProductGroup.Crops => config.CropsMultiplier,
+                ProductGroup.AnimalProducts => config.AnimalProductsMultiplier,
+                ProductGroup.ArtisanGoods => config.ArtisanGoodsMultiplier,
+                ProductGroup.Forage => config.ForageMultiplier,
+                ProductGroup.FishPondRoe => config.FishPondRoeMultiplier,
+                _ => config.PriceMultiplier
+            };
+        }
+
+        private static int GetCurrentGameYear()
+        {
+            return Context.IsWorldReady ? Math.Max(1, Game1.year) : 1;
+        }
+
+        private static float GetYearMultiplier(ModConfig config, int year)
+        {
+            return year switch
+            {
+                <= 1 => config.Year1Multiplier,
+                2 => config.Year2Multiplier,
+                _ => config.Year3PlusMultiplier
+            };
         }
 
         private static ProductGroup GetProductGroup(SObject item)
@@ -1156,6 +1512,16 @@ namespace MultiplyFarmArtisanPrices
                 return ProductGroup.ArtisanGoods;
             }
 
+            if (cat == SObject.GreensCategory)
+            {
+                return ProductGroup.Forage;
+            }
+
+            if (qualifiedId == RoeId || qualifiedId == SquidInkId)
+            {
+                return ProductGroup.FishPondRoe;
+            }
+
             return ProductGroup.None;
         }
 
@@ -1168,10 +1534,18 @@ namespace MultiplyFarmArtisanPrices
 
         private static void NormalizeConfig(ModConfig config)
         {
+            if (config.UseYearScaling && config.UseCategoryMultipliers)
+                config.UseCategoryMultipliers = false;
+
             config.PriceMultiplier = ClampMultiplier(config.PriceMultiplier);
+            config.Year1Multiplier = ClampMultiplier(config.Year1Multiplier);
+            config.Year2Multiplier = ClampMultiplier(config.Year2Multiplier);
+            config.Year3PlusMultiplier = ClampMultiplier(config.Year3PlusMultiplier);
             config.CropsMultiplier = ClampMultiplier(config.CropsMultiplier);
             config.AnimalProductsMultiplier = ClampMultiplier(config.AnimalProductsMultiplier);
             config.ArtisanGoodsMultiplier = ClampMultiplier(config.ArtisanGoodsMultiplier);
+            config.ForageMultiplier = ClampMultiplier(config.ForageMultiplier);
+            config.FishPondRoeMultiplier = ClampMultiplier(config.FishPondRoeMultiplier);
             config.IncludeHeldItemKey ??= KeybindList.Parse("Add");
             config.ExcludeHeldItemKey ??= KeybindList.Parse("OemMinus");
             config.ClearRulesKey ??= KeybindList.Parse("LeftAlt + Delete");

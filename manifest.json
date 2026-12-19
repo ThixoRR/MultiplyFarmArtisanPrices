@@ -1,8 +1,8 @@
 {
   "Name": "Multiply Farm & Artisan Prices",
   "Author": "ThixoRR",
-  "Version": "1.2.0",
-  "Description": "Multiplies the sell price of farm and artisan products (x0.25 to x10, global or per category via GMCM), with Multiplayer Co-op sync and item whitelist/blacklist.",
+  "Version": "1.3.0",
+  "Description": "Multiplies the sell price of farm and artisan products (x0.25 to x10, global, per category, or year progression via GMCM), with Multiplayer Co-op sync and item whitelist/blacklist.",
   "UniqueID": "ThixoRR.MultiplyFarmArtisanPrices",
   "EntryDll": "MultiplyFarmArtisanPrices.dll",
   "MinimumApiVersion": "4.0.0",

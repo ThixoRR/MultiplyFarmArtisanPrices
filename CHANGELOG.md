@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+- **Year progression mode (`UseYearScaling`, off by default):** configure separate multipliers for **Year 1** (`x2.5`), **Year 2** (`x1.75`), and **Year 3+** (`x1.0`) in GMCM, `config.json`, or via `mfap_set year`, with live-locked GMCM sliders, full Multiplayer Co-op sync, and an automatic localized HUD notification on Spring 1 of Year 2 and Year 3 when the multiplier changes.
+- **Two optional Stardew 1.6 farm categories (off by default):**
+  - **Forage & mushrooms (`IncludeForage`):** covers wild seasonal forage and mushrooms (including Mushroom Logs and farm cave mushrooms).
+  - **Fish pond roe (`IncludeFishPondRoe`):** covers raw Fish Pond outputs (Roe `(O)812` and Squid Ink `(O)814`).
+  - Both support independent multipliers in per-category mode and `mfap_set forage` / `mfap_set roe`.
+
+### Improved
+- Reorganized GMCM layout so **Per-category mode** lives at the top of the **Categories** section, with live mutually exclusive checkboxes (`Year scaling` vs. `Per-category mode`).
+- Updated all 12 official Stardew Valley translations with compact labels (zero GMCM overlap) and localized year-transition HUD messages.
+- Unified multiplier resolution across global, per-category, year-progression, and custom whitelist modes.
+
 ## 1.2.0
 
 ### Added
