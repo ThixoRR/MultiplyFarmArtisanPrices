@@ -5,6 +5,8 @@
   "config.section.categories": "分类",
   "config.multiplier.name": "全局倍率",
   "config.multiplier.tooltip": "将已启用物品的最终售价乘以该倍率（x0.25 到 x10）。仅在按年份倍率和按分类设置倍率均关闭时可用。",
+  "config.whitelistMultiplier.name": "白名单倍率",
+  "config.whitelistMultiplier.tooltip": "启用按分类设置倍率时，用于已启用分类之外的 IncludeItemIds 物品的售价倍率。",
   "config.useCategoryMultipliers.name": "按分类设置倍率",
   "config.useCategoryMultipliers.tooltip": "允许为下方每个已启用的分类单独设置倍率。启用时会自动关闭按年份倍率。",
   "config.section.yearScaling": "按年份递进",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} 已在倍率范围内（{{multiplier}}）。",
   "hud.excluded": "已排除 {{item}}（原版售价）。",
   "hud.alreadyExcluded": "{{item}} 当前已是原版售价。",
+  "hud.stillExcluded": "{{item}} 仍被其他规则排除。",
   "hud.rulesCleared": "已清除自定义规则（{{count}}）。",
   "hud.rulesAlreadyEmpty": "没有可清除的自定义规则。",
   "hud.yearChanged": "第 {{year}} 年：售价倍率现已调整为 {{multiplier}}。"

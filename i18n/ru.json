@@ -5,6 +5,8 @@
   "config.section.categories": "Категории",
   "config.multiplier.name": "Общий множитель",
   "config.multiplier.tooltip": "Умножает итоговую цену продажи выбранных товаров (от x0.25 до x10). Активен, когда отключены режимы По годам и По категориям.",
+  "config.whitelistMultiplier.name": "Множ. включённых",
+  "config.whitelistMultiplier.tooltip": "Множитель цены продажи для предметов из IncludeItemIds вне активных категорий, пока включён режим По категориям.",
   "config.useCategoryMultipliers.name": "По категориям",
   "config.useCategoryMultipliers.tooltip": "Включает отдельный множитель для каждой активной категории ниже. При включении автоматически отключает режим По годам.",
   "config.section.yearScaling": "Прогрессия по годам",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "Для {{item}} уже действует множитель ({{multiplier}}).",
   "hud.excluded": "Исключено: {{item}} (обычная цена).",
   "hud.alreadyExcluded": "У {{item}} уже обычная цена.",
+  "hud.stillExcluded": "{{item}} по-прежнему исключён другим правилом.",
   "hud.rulesCleared": "Пользовательские правила очищены ({{count}}).",
   "hud.rulesAlreadyEmpty": "Нет пользовательских правил для очистки.",
   "hud.yearChanged": "Год {{year}}: множитель цены продажи теперь {{multiplier}}."

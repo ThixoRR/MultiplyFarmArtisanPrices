@@ -5,6 +5,8 @@
   "config.section.categories": "Catégories",
   "config.multiplier.name": "Multiplicateur global",
   "config.multiplier.tooltip": "Multiplie le prix de vente final des produits activés (x0.25 à x10). Actif lorsque Échelle par année et Mode par catégorie sont désactivés.",
+  "config.whitelistMultiplier.name": "Mult. liste blanche",
+  "config.whitelistMultiplier.tooltip": "Multiplicateur de vente pour les objets de IncludeItemIds hors catégories activées lorsque le Mode par catégorie est actif.",
   "config.useCategoryMultipliers.name": "Mode par catégorie",
   "config.useCategoryMultipliers.tooltip": "Permet à chaque catégorie d'utiliser son propre multiplicateur ci-dessous. L'activer désactive automatiquement Échelle par année.",
   "config.section.yearScaling": "Progression par année",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} est déjà multiplié ({{multiplier}}).",
   "hud.excluded": "Exclu : {{item}} (prix vanilla).",
   "hud.alreadyExcluded": "{{item}} est déjà au prix vanilla.",
+  "hud.stillExcluded": "{{item}} reste exclu par une autre règle.",
   "hud.rulesCleared": "Règles personnalisées effacées ({{count}}).",
   "hud.rulesAlreadyEmpty": "Aucune règle personnalisée à effacer.",
   "hud.yearChanged": "Année {{year}} : le multiplicateur de vente est maintenant {{multiplier}}."

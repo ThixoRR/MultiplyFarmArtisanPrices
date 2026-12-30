@@ -5,6 +5,8 @@
   "config.section.categories": "Kategorien",
   "config.multiplier.name": "Globaler Faktor",
   "config.multiplier.tooltip": "Multipliziert den Verkaufspreis aktivierter Produkte (x0.25 bis x10). Aktiv, wenn Jahresskalierung und Pro Kategorie aus sind.",
+  "config.whitelistMultiplier.name": "Whitelist-Faktor",
+  "config.whitelistMultiplier.tooltip": "Verkaufspreismultiplikator für Items in IncludeItemIds außerhalb aktiver Kategorien, solange Pro Kategorie aktiv ist.",
   "config.useCategoryMultipliers.name": "Pro Kategorie",
   "config.useCategoryMultipliers.tooltip": "Ermöglicht für jede aktivierte Kategorie einen eigenen Multiplikator. Deaktiviert beim Einschalten automatisch Jahresskalierung.",
   "config.section.yearScaling": "Jahresfortschritt",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} wird bereits multipliziert ({{multiplier}}).",
   "hud.excluded": "Ausgeschlossen: {{item}} (Vanilla-Preis).",
   "hud.alreadyExcluded": "{{item}} hat bereits den Vanilla-Preis.",
+  "hud.stillExcluded": "{{item}} wird weiterhin durch eine andere Regel ausgeschlossen.",
   "hud.rulesCleared": "Benutzerdefinierte Regeln gelöscht ({{count}}).",
   "hud.rulesAlreadyEmpty": "Keine benutzerdefinierten Regeln zum Löschen vorhanden.",
   "hud.yearChanged": "Jahr {{year}}: Verkaufspreismultiplikator ist jetzt {{multiplier}}."

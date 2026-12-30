@@ -5,6 +5,8 @@
   "config.section.categories": "Kategóriák",
   "config.multiplier.name": "Általános szorzó",
   "config.multiplier.tooltip": "Megszorozza az engedélyezett termékek eladási árát (x0.25-től x10-ig). Akkor aktív, ha az Éves skálázás és a Kategória mód is ki van kapcsolva.",
+  "config.whitelistMultiplier.name": "Egyéni lista szorzó",
+  "config.whitelistMultiplier.tooltip": "Eladási árszorzó az IncludeItemIds listán szereplő, aktív kategóriákon kívüli tárgyakhoz, amíg a Kategória mód aktív.",
   "config.useCategoryMultipliers.name": "Kategória mód",
   "config.useCategoryMultipliers.tooltip": "Külön szorzót engedélyez minden aktív kategóriához lent. Bekapcsoláskor automatikusan kikapcsolja az Éves skálázást.",
   "config.section.yearScaling": "Éves előrehaladás",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} már szorozva van ({{multiplier}}).",
   "hud.excluded": "Kizárva: {{item}} (alap ár).",
   "hud.alreadyExcluded": "{{item}} már alap áron van.",
+  "hud.stillExcluded": "{{item}} továbbra is ki van zárva egy másik szabály miatt.",
   "hud.rulesCleared": "Egyéni szabályok törölve ({{count}}).",
   "hud.rulesAlreadyEmpty": "Nincsenek törölhető egyéni szabályok.",
   "hud.yearChanged": "{{year}}. év: az eladási árszorzó mostantól {{multiplier}}."

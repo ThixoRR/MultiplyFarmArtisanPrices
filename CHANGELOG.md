@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.1
+
+### Fixed
+- **Flavored item precision for hotkeys & commands:** Including or excluding flavored items in hand (Wine, Jelly, Pickles, Juice, Honey, Roe, Aged Roe, Smoked Fish, Dried Fruit/Mushrooms, Targeted Bait) now records a flavor-specific rule (`<QualifiedItemId>/<PreservedItemId>`, e.g. `(O)348/268` for Starfruit Wine) instead of the shared base ID (`(O)348`), preventing one flavored item from affecting all variants.
+- **Specificity-based rule precedence & hotkey feedback:** Strictly more specific rules in `IncludeItemIds` (exact item or flavored ID) now override broader rules in `ExcludeItemIds` (such as `tag:...` or base container IDs), while `ExcludeItemIds` still wins at equal specificity. The include hotkey also no longer reports a false success HUD message if a rule cannot override an active exclusion.
+
+### Improved
+- **Consistent GMCM read-only state for Co-op farmhands:** Converted all five category checkboxes in GMCM to dimmed, input-locked `ConditionalCheckbox` controls while synced from a multiplayer host.
+- **Whitelist multiplier editing in per-category mode:** In per-category mode, whitelisted items outside enabled categories now consistently use `PriceMultiplier`, and GMCM dynamically unlocks the top slider as **Whitelist multiplier** whenever `IncludeItemIds` has entries (also adjustable via `mfap_set whitelist <value>`).
+- **Diagnostics & CI:** `mfap_inspect` now shows the flavored rule ID for preserved items, `mfap_status` displays the whitelist multiplier in per-category mode when active, and CI now checks `{{...}}` placeholder parity across all 12 `i18n/*.json` files.
+
 ## 1.3.0
 
 ### Added

@@ -12,8 +12,8 @@ A lightweight **SMAPI** mod for **Stardew Valley 1.6+** that multiplies the **se
   - **Per-category mode:** independent multipliers for each enabled category.
   - **Year progression mode (optional):** automatic scaling by save year (**Year 1** default `x2.5`, **Year 2** default `x1.75`, **Year 3+** default `x1.0`), ideal for speeding up the early game without breaking late-game balance — with an automatic HUD notification on Spring 1 of Year 2 and Year 3.
 - **Multiplayer Co-op Sync (Host → Farmhands):** When farmhands also have this mod installed, the host automatically syncs active settings (multipliers, year progression, categories, and custom rules) on join and whenever changed live (via GMCM or console commands). Farmhands' local `config.json` is never modified, and GMCM shows read-only host values while connected.
-- **Custom Whitelist / Blacklist (`IncludeItemIds` & `ExcludeItemIds`):** Fine-tune specific items or modded content (SVE, Ridgeside Village, Cornucopia, etc.) by `QualifiedItemId` (e.g. `"(O)812"`), `ItemId` (`"812"`), exact item name (e.g. `"Starfruit Wine"`), or context tag (`"tag:forage_item"`). `ExcludeItemIds` always takes precedence over categories and `IncludeItemIds`.
-- **In-game hotkeys (configurable via GMCM):** Hold any item in your hotbar and press **`Add`** (Numpad `+`) to include it or **`OemMinus`** (`-`) to exclude it, or press **`LeftAlt + Delete`** to clear all custom rules — with idempotent behavior, instant localized HUD feedback, and live sync to farmhands when hosting.
+- **Custom Whitelist / Blacklist (`IncludeItemIds` & `ExcludeItemIds`):** Fine-tune specific items or modded content (SVE, Ridgeside Village, Cornucopia, etc.) by `QualifiedItemId` (e.g. `"(O)812"`), **flavored ID** (e.g. `"(O)348/268"` for Starfruit Wine or `"(O)SmokedFish/163"` for Smoked Legend), `ItemId` (`"812"`), exact item name (e.g. `"Starfruit Wine"`), or context tag (`"tag:forage_item"`). More specific rules override broader ones (e.g. an exact/flavored include overrides a `tag:` or base-ID exclude), and `ExcludeItemIds` always wins on ties.
+- **In-game hotkeys (configurable via GMCM):** Hold any item in your hotbar and press **`Add`** (Numpad `+`) to include it or **`OemMinus`** (`-`) to exclude it, or press **`LeftAlt + Delete`** to clear all custom rules — with flavored-item precision (excluding Starfruit Wine won't exclude other wines), idempotent behavior, instant localized HUD feedback, and live sync to farmhands when hosting.
 - **Accurate Stardew 1.6 coverage:**
   - **Crops** *(enabled by default)*: vegetables, fruits, flowers, Sweet Gem Berry, and Coffee Bean.
   - **Animal Products** *(enabled by default)*: eggs (including Dinosaur Egg), milk, wool, duck feathers, rabbit's feet, meat, and truffles.
@@ -23,7 +23,7 @@ A lightweight **SMAPI** mod for **Stardew Valley 1.6+** that multiplies the **se
 - **Console commands:** Inspect items, manage rules, and tweak settings live without restarting:
   - `mfap_status` — show active mode, multipliers, year tier, multiplayer sync state, and custom rule counts.
   - `mfap_inspect` — inspect your currently held item (ID, category, context tags, matched rule, vanilla sell price vs. final price).
-  - `mfap_set <value>` / `mfap_set <crops|animal|artisan|forage|roe> <value>` / `mfap_set year [1|2|3 <val> | <y1> <y2> <y3>]` / `mfap_set global` — update multipliers and modes on the fly.
+  - `mfap_set <value>` / `mfap_set <crops|animal|artisan|forage|roe|whitelist> <value>` / `mfap_set year [1|2|3 <val> | <y1> <y2> <y3>]` / `mfap_set global` — update multipliers and modes on the fly.
   - `mfap_include [id|tag:<name>]` — add the held item or a rule to `IncludeItemIds`.
   - `mfap_exclude [id|tag:<name>]` — add the held item or a rule to `ExcludeItemIds`.
   - `mfap_rules` / `mfap_rules remove <rule>` / `mfap_rules clear` — view, remove, or clear custom include/exclude rules.
@@ -89,6 +89,12 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## Development Note
 
 This mod is developed using an AI-assisted workflow, with all features, releases, and in-game behavior directed, reviewed, and tested by the author.
+
+## Permissions & Credits
+
+- **Playing, streams, videos & collections:** Free to use in personal playthroughs, streams, videos, and Nexus Collections / modpacks without asking for permission.
+- **Modifications & derivative works:** You are welcome to modify this mod, contribute translations, or use its source code as a base for your own mod under the **MIT License**, provided that you **credit ThixoRR** clearly (with a link to the [Nexus Mods page](https://www.nexusmods.com/stardewvalley/mods/57016) or [GitHub repository](https://github.com/ThixoRR/MultiplyFarmArtisanPrices)) and retain the copyright notice and [LICENSE](LICENSE) file.
+- **Re-uploads:** Please do not re-upload unmodified copies of this mod to other websites so players always receive the official, up-to-date release.
 
 ## License
 

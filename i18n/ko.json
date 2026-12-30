@@ -5,6 +5,8 @@
   "config.section.categories": "카테고리",
   "config.multiplier.name": "전체 배율",
   "config.multiplier.tooltip": "활성화된 품목의 최종 판매 가격에 배율을 적용합니다(x0.25~x10). 연차별 배율과 카테고리별 모드가 모두 꺼져 있을 때 활성화됩니다.",
+  "config.whitelistMultiplier.name": "개별 포함 배율",
+  "config.whitelistMultiplier.tooltip": "카테고리별 모드가 켜져 있을 때 활성 카테고리 밖의 IncludeItemIds 아이템에 적용되는 판매 가격 배율입니다.",
   "config.useCategoryMultipliers.name": "카테고리별 모드",
   "config.useCategoryMultipliers.tooltip": "아래 각 카테고리별 배율을 따로 설정할 수 있습니다. 켜면 연차별 배율이 자동으로 꺼집니다.",
   "config.section.yearScaling": "연차별 진행",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}}은(는) 이미 배율이 적용됩니다 ({{multiplier}}).",
   "hud.excluded": "{{item}} 제외됨 (기본 가격).",
   "hud.alreadyExcluded": "{{item}}은(는) 이미 기본 가격입니다.",
+  "hud.stillExcluded": "{{item}}은(는) 다른 규칙에 의해 계속 제외되어 있습니다.",
   "hud.rulesCleared": "사용자 지정 규칙 초기화됨 ({{count}}).",
   "hud.rulesAlreadyEmpty": "초기화할 사용자 지정 규칙이 없습니다.",
   "hud.yearChanged": "{{year}}년차: 판매 가격 배율이 이제 {{multiplier}}입니다."

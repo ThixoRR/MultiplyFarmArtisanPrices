@@ -5,6 +5,8 @@
   "config.section.categories": "Kategoriler",
   "config.multiplier.name": "Genel çarpan",
   "config.multiplier.tooltip": "Etkin ürünlerin son satış fiyatını çarpar (x0.25 ile x10 arası). Yıl ölçeği ve Kategori modu kapalıyken etkindir.",
+  "config.whitelistMultiplier.name": "Özel liste çarpanı",
+  "config.whitelistMultiplier.tooltip": "Kategori modu etkinken, etkin kategoriler dışındaki IncludeItemIds eşyaları için satış fiyatı çarpanı.",
   "config.useCategoryMultipliers.name": "Kategori modu",
   "config.useCategoryMultipliers.tooltip": "Aşağıdaki her etkin kategori için ayrı çarpan ayarlamanızı sağlar. Açıldığında Yıl ölçeğini otomatik olarak kapatır.",
   "config.section.yearScaling": "Yıla göre ilerleme",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} zaten çarpılıyor ({{multiplier}}).",
   "hud.excluded": "Hariç tutuldu: {{item}} (orijinal fiyat).",
   "hud.alreadyExcluded": "{{item}} zaten orijinal fiyatta.",
+  "hud.stillExcluded": "{{item}} başka bir kural tarafından hâlâ hariç tutuluyor.",
   "hud.rulesCleared": "Özel kurallar temizlendi ({{count}}).",
   "hud.rulesAlreadyEmpty": "Temizlenecek özel kural yok.",
   "hud.yearChanged": "Yıl {{year}}: satış fiyatı çarpanı artık {{multiplier}}."

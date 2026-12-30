@@ -5,6 +5,8 @@
   "config.section.categories": "カテゴリ",
   "config.multiplier.name": "全体の倍率",
   "config.multiplier.tooltip": "有効なアイテムの最終販売価格に倍率をかけます（x0.25〜x10）。年数倍率とカテゴリ別モードがどちらもオフのとき有効。",
+  "config.whitelistMultiplier.name": "個別追加の倍率",
+  "config.whitelistMultiplier.tooltip": "カテゴリ別モード中、有効なカテゴリ外の IncludeItemIds アイテムに適用される販売価格倍率。",
   "config.useCategoryMultipliers.name": "カテゴリ別モード",
   "config.useCategoryMultipliers.tooltip": "各カテゴリごとの倍率を使えます。オンにすると年数倍率は自動的にオフになります。",
   "config.section.yearScaling": "年数による進行",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} はすでに倍率対象です（{{multiplier}}）。",
   "hud.excluded": "{{item}} を除外しました（バニラ価格）。",
   "hud.alreadyExcluded": "{{item}} はすでにバニラ価格です。",
+  "hud.stillExcluded": "{{item}} は別のルールによって除外されたままです。",
   "hud.rulesCleared": "カスタムルールを消去しました（{{count}}）。",
   "hud.rulesAlreadyEmpty": "消去するカスタムルールはありません。",
   "hud.yearChanged": "{{year}}年目：販売価格倍率が {{multiplier}} になりました。"

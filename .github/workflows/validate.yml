@@ -40,6 +40,12 @@ jobs:
               default_i18n = json.load(f)
 
           default_keys = set(default_i18n.keys())
+          placeholder_re = re.compile(r"\{\{[^}]+\}\}")
+          default_placeholders = {
+              k: sorted(placeholder_re.findall(v))
+              for k, v in default_i18n.items()
+              if isinstance(v, str)
+          }
 
           for path in sorted(glob.glob("i18n/*.json")):
               with open(path, encoding="utf-8") as f:
@@ -54,6 +60,12 @@ jobs:
               for k, v in data.items():
                   if not isinstance(v, str) or not v.strip():
                       errors.append(f"{path} has empty/non-string value for '{k}'")
+                  elif k in default_placeholders:
+                      found = sorted(placeholder_re.findall(v))
+                      if found != default_placeholders[k]:
+                          errors.append(
+                              f"{path} placeholder mismatch for '{k}': expected {default_placeholders[k]}, got {found}"
+                          )
 
           referenced_keys = set()
           for cs_path in glob.glob("*.cs"):

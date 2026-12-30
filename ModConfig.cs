@@ -5,7 +5,10 @@ namespace MultiplyFarmArtisanPrices
 {
     public sealed class ModConfig
     {
-        /// <summary>Global multiplier applied when both <see cref="UseYearScaling"/> and <see cref="UseCategoryMultipliers"/> are false (between 0.25 and 10.0).</summary>
+        /// <summary>
+        /// Global multiplier applied when both <see cref="UseYearScaling"/> and <see cref="UseCategoryMultipliers"/> are false (between 0.25 and 10.0).
+        /// Also used in per-category mode for whitelisted items outside enabled categories.
+        /// </summary>
         public float PriceMultiplier { get; set; } = 2.0f;
 
         /// <summary>When true (and <see cref="UseYearScaling"/> is false), each enabled category uses its own multiplier instead of <see cref="PriceMultiplier"/>.</summary>
@@ -64,13 +67,14 @@ namespace MultiplyFarmArtisanPrices
 
         /// <summary>
         /// Optional rules for items to always multiply (even if outside enabled categories).
-        /// Supports QualifiedItemId (e.g. "(O)812"), ItemId (e.g. "812"), exact item name, or context tag prefixed with "tag:" (e.g. "tag:forage_item").
+        /// Supports QualifiedItemId (e.g. "(O)812"), flavored ID (e.g. "(O)348/268" for Starfruit Wine), ItemId (e.g. "812"), exact item name, or context tag prefixed with "tag:" (e.g. "tag:forage_item").
+        /// Strictly more specific include rules (e.g. exact item or flavored ID) override broader exclude rules (e.g. tag or base ID).
         /// </summary>
         public List<string> IncludeItemIds { get; set; } = new();
 
         /// <summary>
-        /// Optional rules for items to never multiply (takes priority over categories and <see cref="IncludeItemIds"/>).
-        /// Supports QualifiedItemId (e.g. "(O)348"), ItemId (e.g. "348"), exact item name (e.g. "Starfruit Wine"), or context tag prefixed with "tag:".
+        /// Optional rules for items to never multiply (takes priority over categories and over <see cref="IncludeItemIds"/> rules of equal or lower specificity).
+        /// Supports QualifiedItemId (e.g. "(O)348"), flavored ID (e.g. "(O)348/268"), ItemId (e.g. "348"), exact item name (e.g. "Starfruit Wine"), or context tag prefixed with "tag:".
         /// </summary>
         public List<string> ExcludeItemIds { get; set; } = new();
     }

@@ -5,6 +5,8 @@
   "config.section.categories": "Categories",
   "config.multiplier.name": "Global multiplier",
   "config.multiplier.tooltip": "Multiplies the final sell price of enabled products (x0.25 to x10). Active when both Year scaling and Per-category mode are off.",
+  "config.whitelistMultiplier.name": "Whitelist multiplier",
+  "config.whitelistMultiplier.tooltip": "Sell price multiplier for custom IncludeItemIds items outside enabled categories while Per-category mode is active.",
   "config.useCategoryMultipliers.name": "Per-category mode",
   "config.useCategoryMultipliers.tooltip": "Lets each enabled category use its own multiplier below. Turning this on automatically turns off Year scaling.",
   "config.section.yearScaling": "Year progression",
@@ -49,6 +51,7 @@
   "hud.alreadyIncluded": "{{item}} is already multiplied ({{multiplier}}).",
   "hud.excluded": "Excluded {{item}} (vanilla price).",
   "hud.alreadyExcluded": "{{item}} is already at vanilla price.",
+  "hud.stillExcluded": "{{item}} is still excluded by another rule.",
   "hud.rulesCleared": "Cleared custom rules ({{count}}).",
   "hud.rulesAlreadyEmpty": "There are no custom rules to clear.",
   "hud.yearChanged": "Year {{year}}: sell price multiplier is now {{multiplier}}."

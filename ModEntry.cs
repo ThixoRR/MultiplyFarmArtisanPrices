@@ -20,12 +20,6 @@ namespace MultiplyFarmArtisanPrices
         private const string SyncConfigMessageType = "SyncConfig";
         private const string RequestConfigMessageType = "RequestConfig";
 
-        private const string IncludeCropsFieldId = "IncludeCrops";
-        private const string IncludeAnimalProductsFieldId = "IncludeAnimalProducts";
-        private const string IncludeArtisanGoodsFieldId = "IncludeArtisanGoods";
-        private const string IncludeForageFieldId = "IncludeForage";
-        private const string IncludeFishPondRoeFieldId = "IncludeFishPondRoe";
-
         // Vanilla farm/animal/pond items whose internal Category does not match standard crop/animal/artisan categories.
         private const string SweetGemBerryId = "(O)417";
         private const string CoffeeBeanId = "(O)433";
@@ -200,7 +194,7 @@ namespace MultiplyFarmArtisanPrices
             );
             helper.ConsoleCommands.Add(
                 "mfap_set",
-                "Updates multipliers. Usage: mfap_set <value> | mfap_set <crops|animal|artisan|forage|roe> <value> | mfap_set year [1|2|3 <val> | <y1> <y2> <y3>] | mfap_set global",
+                "Updates multipliers. Usage: mfap_set <value> | mfap_set <crops|animal|artisan|forage|roe|whitelist> <value> | mfap_set year [1|2|3 <val> | <y1> <y2> <y3>] | mfap_set global",
                 this.OnSetCommand
             );
             helper.ConsoleCommands.Add(
@@ -242,7 +236,7 @@ namespace MultiplyFarmArtisanPrices
                     if (!IsHostSynced)
                         LocalConfig.PriceMultiplier = ClampMultiplier(value);
                 },
-                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && !this.DraftUseCategoryMultipliers,
+                isEnabled: () => !IsHostSynced && !this.DraftUseYearScaling && (!this.DraftUseCategoryMultipliers || ActiveIncludeMatcher.RuleCount > 0),
                 formatValue: FormatMultiplier,
                 min: MinMultiplier,
                 max: MaxMultiplier,
@@ -395,6 +389,66 @@ namespace MultiplyFarmArtisanPrices
                 isEnabled: () => !IsHostSynced
             );
 
+            var cropsCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftIncludeCrops,
+                setDraftValue: value => this.DraftIncludeCrops = value,
+                syncDraftFromSaved: () => this.DraftIncludeCrops = ActiveConfig.IncludeCrops,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeCrops = this.DraftIncludeCrops;
+                },
+                isEnabled: () => !IsHostSynced
+            );
+
+            var animalCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftIncludeAnimalProducts,
+                setDraftValue: value => this.DraftIncludeAnimalProducts = value,
+                syncDraftFromSaved: () => this.DraftIncludeAnimalProducts = ActiveConfig.IncludeAnimalProducts,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeAnimalProducts = this.DraftIncludeAnimalProducts;
+                },
+                isEnabled: () => !IsHostSynced
+            );
+
+            var artisanCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftIncludeArtisanGoods,
+                setDraftValue: value => this.DraftIncludeArtisanGoods = value,
+                syncDraftFromSaved: () => this.DraftIncludeArtisanGoods = ActiveConfig.IncludeArtisanGoods,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeArtisanGoods = this.DraftIncludeArtisanGoods;
+                },
+                isEnabled: () => !IsHostSynced
+            );
+
+            var forageCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftIncludeForage,
+                setDraftValue: value => this.DraftIncludeForage = value,
+                syncDraftFromSaved: () => this.DraftIncludeForage = ActiveConfig.IncludeForage,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeForage = this.DraftIncludeForage;
+                },
+                isEnabled: () => !IsHostSynced
+            );
+
+            var roeCheckbox = new ConditionalCheckbox(
+                getDraftValue: () => this.DraftIncludeFishPondRoe,
+                setDraftValue: value => this.DraftIncludeFishPondRoe = value,
+                syncDraftFromSaved: () => this.DraftIncludeFishPondRoe = ActiveConfig.IncludeFishPondRoe,
+                commitDraftToSaved: () =>
+                {
+                    if (!IsHostSynced)
+                        LocalConfig.IncludeFishPondRoe = this.DraftIncludeFishPondRoe;
+                },
+                isEnabled: () => !IsHostSynced
+            );
+
             configMenu.Register(
                 mod: this.ModManifest,
                 reset: () =>
@@ -421,34 +475,6 @@ namespace MultiplyFarmArtisanPrices
                 }
             );
 
-            configMenu.OnFieldChanged(
-                mod: this.ModManifest,
-                onChange: (fieldId, newValue) =>
-                {
-                    if (IsHostSynced || newValue is not bool boolValue)
-                        return;
-
-                    switch (fieldId)
-                    {
-                        case IncludeCropsFieldId:
-                            this.DraftIncludeCrops = boolValue;
-                            break;
-                        case IncludeAnimalProductsFieldId:
-                            this.DraftIncludeAnimalProducts = boolValue;
-                            break;
-                        case IncludeArtisanGoodsFieldId:
-                            this.DraftIncludeArtisanGoods = boolValue;
-                            break;
-                        case IncludeForageFieldId:
-                            this.DraftIncludeForage = boolValue;
-                            break;
-                        case IncludeFishPondRoeFieldId:
-                            this.DraftIncludeFishPondRoe = boolValue;
-                            break;
-                    }
-                }
-            );
-
             configMenu.AddSectionTitle(
                 mod: this.ModManifest,
                 text: () => IsHostSynced
@@ -462,8 +488,12 @@ namespace MultiplyFarmArtisanPrices
             this.RegisterConditionalSlider(
                 configMenu,
                 globalSlider,
-                name: () => this.Helper.Translation.Get("config.multiplier.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.multiplier.tooltip").ToString(),
+                name: () => this.IsWhitelistFallbackSliderActive()
+                    ? this.Helper.Translation.Get("config.whitelistMultiplier.name").ToString()
+                    : this.Helper.Translation.Get("config.multiplier.name").ToString(),
+                tooltip: () => this.IsWhitelistFallbackSliderActive()
+                    ? this.Helper.Translation.Get("config.whitelistMultiplier.tooltip").ToString()
+                    : this.Helper.Translation.Get("config.multiplier.tooltip").ToString(),
                 onMenuOpenedExtra: this.SyncDraftTogglesFromConfig
             );
 
@@ -512,17 +542,11 @@ namespace MultiplyFarmArtisanPrices
                 tooltip: () => this.Helper.Translation.Get("config.useCategoryMultipliers.tooltip").ToString()
             );
 
-            configMenu.AddBoolOption(
-                mod: this.ModManifest,
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                cropsCheckbox,
                 name: () => this.Helper.Translation.Get("config.crops.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.crops.tooltip").ToString(),
-                getValue: () => ActiveConfig.IncludeCrops,
-                setValue: value =>
-                {
-                    if (!IsHostSynced)
-                        LocalConfig.IncludeCrops = value;
-                },
-                fieldId: IncludeCropsFieldId
+                tooltip: () => this.Helper.Translation.Get("config.crops.tooltip").ToString()
             );
 
             this.RegisterConditionalSlider(
@@ -532,17 +556,11 @@ namespace MultiplyFarmArtisanPrices
                 tooltip: () => this.Helper.Translation.Get("config.cropsMultiplier.tooltip").ToString()
             );
 
-            configMenu.AddBoolOption(
-                mod: this.ModManifest,
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                animalCheckbox,
                 name: () => this.Helper.Translation.Get("config.animal.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.animal.tooltip").ToString(),
-                getValue: () => ActiveConfig.IncludeAnimalProducts,
-                setValue: value =>
-                {
-                    if (!IsHostSynced)
-                        LocalConfig.IncludeAnimalProducts = value;
-                },
-                fieldId: IncludeAnimalProductsFieldId
+                tooltip: () => this.Helper.Translation.Get("config.animal.tooltip").ToString()
             );
 
             this.RegisterConditionalSlider(
@@ -552,17 +570,11 @@ namespace MultiplyFarmArtisanPrices
                 tooltip: () => this.Helper.Translation.Get("config.animalMultiplier.tooltip").ToString()
             );
 
-            configMenu.AddBoolOption(
-                mod: this.ModManifest,
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                artisanCheckbox,
                 name: () => this.Helper.Translation.Get("config.artisan.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.artisan.tooltip").ToString(),
-                getValue: () => ActiveConfig.IncludeArtisanGoods,
-                setValue: value =>
-                {
-                    if (!IsHostSynced)
-                        LocalConfig.IncludeArtisanGoods = value;
-                },
-                fieldId: IncludeArtisanGoodsFieldId
+                tooltip: () => this.Helper.Translation.Get("config.artisan.tooltip").ToString()
             );
 
             this.RegisterConditionalSlider(
@@ -572,17 +584,11 @@ namespace MultiplyFarmArtisanPrices
                 tooltip: () => this.Helper.Translation.Get("config.artisanMultiplier.tooltip").ToString()
             );
 
-            configMenu.AddBoolOption(
-                mod: this.ModManifest,
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                forageCheckbox,
                 name: () => this.Helper.Translation.Get("config.forage.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.forage.tooltip").ToString(),
-                getValue: () => ActiveConfig.IncludeForage,
-                setValue: value =>
-                {
-                    if (!IsHostSynced)
-                        LocalConfig.IncludeForage = value;
-                },
-                fieldId: IncludeForageFieldId
+                tooltip: () => this.Helper.Translation.Get("config.forage.tooltip").ToString()
             );
 
             this.RegisterConditionalSlider(
@@ -592,17 +598,11 @@ namespace MultiplyFarmArtisanPrices
                 tooltip: () => this.Helper.Translation.Get("config.forageMultiplier.tooltip").ToString()
             );
 
-            configMenu.AddBoolOption(
-                mod: this.ModManifest,
+            this.RegisterConditionalCheckbox(
+                configMenu,
+                roeCheckbox,
                 name: () => this.Helper.Translation.Get("config.roe.name").ToString(),
-                tooltip: () => this.Helper.Translation.Get("config.roe.tooltip").ToString(),
-                getValue: () => ActiveConfig.IncludeFishPondRoe,
-                setValue: value =>
-                {
-                    if (!IsHostSynced)
-                        LocalConfig.IncludeFishPondRoe = value;
-                },
-                fieldId: IncludeFishPondRoeFieldId
+                tooltip: () => this.Helper.Translation.Get("config.roe.tooltip").ToString()
             );
 
             this.RegisterConditionalSlider(
@@ -714,7 +714,10 @@ namespace MultiplyFarmArtisanPrices
 
         private void HandleIncludeHotkey(SObject held)
         {
-            string rule = ItemRuleMatcher.NormalizeRule(held.QualifiedItemId);
+            string rule = GetHeldItemRule(held);
+            if (rule.Length == 0)
+                return;
+
             string displayName = held.DisplayName;
 
             float? currentMultiplier = GetEffectiveMultiplier(held, out _, out _);
@@ -731,19 +734,32 @@ namespace MultiplyFarmArtisanPrices
             RebuildActiveMatchers();
 
             float? afterUnexclude = GetEffectiveMultiplier(held, out _, out _);
+            bool addedIncludeRule = false;
             if (afterUnexclude is null)
             {
-                AddRule(LocalConfig.IncludeItemIds, rule);
+                addedIncludeRule = AddRule(LocalConfig.IncludeItemIds, rule);
                 RebuildActiveMatchers();
                 afterUnexclude = GetEffectiveMultiplier(held, out _, out _);
             }
 
+            if (afterUnexclude is null)
+            {
+                if (addedIncludeRule)
+                    RemoveRule(LocalConfig.IncludeItemIds, rule);
+
+                this.SaveAndBroadcastLocalConfig();
+                this.ShowHudMessage(
+                    this.Helper.Translation.Get("hud.stillExcluded", new { item = displayName }).ToString(),
+                    isError: true
+                );
+                Game1.playSound("cancel");
+                this.Monitor.Log($"Hotkey: could not include '{displayName}' ({rule}) because a matching exclude rule still takes precedence.", LogLevel.Warn);
+                return;
+            }
+
             this.SaveAndBroadcastLocalConfig();
 
-            string appliedText = afterUnexclude is not null
-                ? FormatMultiplier(afterUnexclude.Value)
-                : FormatMultiplier(ResolveMultiplierForGroup(LocalConfig, ProductGroup.None));
-
+            string appliedText = FormatMultiplier(afterUnexclude.Value);
             this.ShowHudMessage(
                 this.Helper.Translation.Get("hud.included", new { item = displayName, multiplier = appliedText }).ToString()
             );
@@ -753,7 +769,10 @@ namespace MultiplyFarmArtisanPrices
 
         private void HandleExcludeHotkey(SObject held)
         {
-            string rule = ItemRuleMatcher.NormalizeRule(held.QualifiedItemId);
+            string rule = GetHeldItemRule(held);
+            if (rule.Length == 0)
+                return;
+
             string displayName = held.DisplayName;
 
             float? currentMultiplier = GetEffectiveMultiplier(held, out _, out _);
@@ -994,6 +1013,13 @@ namespace MultiplyFarmArtisanPrices
             );
         }
 
+        private bool IsWhitelistFallbackSliderActive()
+        {
+            return !this.DraftUseYearScaling &&
+                   this.DraftUseCategoryMultipliers &&
+                   ActiveIncludeMatcher.RuleCount > 0;
+        }
+
         private void SyncDraftTogglesFromConfig()
         {
             ModConfig active = ActiveConfig;
@@ -1049,9 +1075,11 @@ namespace MultiplyFarmArtisanPrices
                 _ => "Not matched"
             };
             string yearNote = ActiveConfig.UseYearScaling ? $" (Year {GetCurrentGameYear()} scaling)" : string.Empty;
+            string? preservedId = ItemRuleMatcher.GetPreservedItemId(held);
+            string flavoredNote = preservedId is not null ? $", Flavored rule: {GetHeldItemRule(held)}" : string.Empty;
 
             this.Monitor.Log(
-                $"Item: {held.DisplayName} ({held.Name}) | ID: {held.QualifiedItemId} (ItemId: {held.ItemId}) | Category: {held.Category} | " +
+                $"Item: {held.DisplayName} ({held.Name}) | ID: {held.QualifiedItemId} (ItemId: {held.ItemId}{flavoredNote}) | Category: {held.Category} | " +
                 $"Group: {group} | Match: {reasonText} | Effective multiplier: {multiplierText}{yearNote} | Vanilla sell price: {vanillaPrice}g -> Final: {finalPrice}g",
                 LogLevel.Info
             );
@@ -1145,6 +1173,11 @@ namespace MultiplyFarmArtisanPrices
                 float clamped = ClampMultiplier(categoryValue);
                 switch (args[0].ToLowerInvariant())
                 {
+                    case "whitelist":
+                        LocalConfig.PriceMultiplier = clamped;
+                        this.SaveAndBroadcastLocalConfig();
+                        this.LogCurrentStatus(LogLevel.Info);
+                        return;
                     case "crops":
                         LocalConfig.CropsMultiplier = clamped;
                         break;
@@ -1165,7 +1198,7 @@ namespace MultiplyFarmArtisanPrices
                         LocalConfig.FishPondRoeMultiplier = clamped;
                         break;
                     default:
-                        this.Monitor.Log("Unknown category. Use 'crops', 'animal', 'artisan', 'forage', or 'roe'.", LogLevel.Warn);
+                        this.Monitor.Log("Unknown category. Use 'crops', 'animal', 'artisan', 'forage', 'roe', or 'whitelist'.", LogLevel.Warn);
                         return;
                 }
 
@@ -1177,7 +1210,7 @@ namespace MultiplyFarmArtisanPrices
             }
 
             this.Monitor.Log(
-                $"Usage: mfap_set <{MinMultiplier:0.##}-{MaxMultiplier:0.##}> | mfap_set <crops|animal|artisan|forage|roe> <val> | mfap_set year [1|2|3 <val> | <y1> <y2> <y3>] | mfap_set global",
+                $"Usage: mfap_set <{MinMultiplier:0.##}-{MaxMultiplier:0.##}> | mfap_set <crops|animal|artisan|forage|roe|whitelist> <val> | mfap_set year [1|2|3 <val> | <y1> <y2> <y3>] | mfap_set global",
                 LogLevel.Info
             );
         }
@@ -1322,7 +1355,7 @@ namespace MultiplyFarmArtisanPrices
                     return false;
                 }
 
-                rule = ItemRuleMatcher.NormalizeRule(Game1.player.ActiveObject.QualifiedItemId);
+                rule = GetHeldItemRule(Game1.player.ActiveObject);
                 return rule.Length > 0;
             }
 
@@ -1355,12 +1388,16 @@ namespace MultiplyFarmArtisanPrices
             }
             else if (active.UseCategoryMultipliers)
             {
+                string whitelistNote = ActiveIncludeMatcher.RuleCount > 0
+                    ? $", Whitelist: {FormatMultiplier(active.PriceMultiplier)}"
+                    : string.Empty;
+
                 this.Monitor.Log(
                     $"Active ({source}, per-category mode) — Crops: {(active.IncludeCrops ? FormatMultiplier(active.CropsMultiplier) : "off")}, " +
                     $"Animal: {(active.IncludeAnimalProducts ? FormatMultiplier(active.AnimalProductsMultiplier) : "off")}, " +
                     $"Artisan: {(active.IncludeArtisanGoods ? FormatMultiplier(active.ArtisanGoodsMultiplier) : "off")}, " +
                     $"Forage: {(active.IncludeForage ? FormatMultiplier(active.ForageMultiplier) : "off")}, " +
-                    $"Roe: {(active.IncludeFishPondRoe ? FormatMultiplier(active.FishPondRoeMultiplier) : "off")} | {rulesSummary}.",
+                    $"Roe: {(active.IncludeFishPondRoe ? FormatMultiplier(active.FishPondRoeMultiplier) : "off")}{whitelistNote} | {rulesSummary}.",
                     level
                 );
             }
@@ -1416,12 +1453,6 @@ namespace MultiplyFarmArtisanPrices
             ModConfig config = ActiveConfig;
             group = GetProductGroup(item);
 
-            if (ActiveExcludeMatcher.Matches(item))
-            {
-                reason = MatchReason.Excluded;
-                return null;
-            }
-
             bool categoryEnabled = group switch
             {
                 ProductGroup.Crops => config.IncludeCrops,
@@ -1432,28 +1463,45 @@ namespace MultiplyFarmArtisanPrices
                 _ => false
             };
 
+            RuleSpecificity excludeSpec = ActiveExcludeMatcher.GetMatchSpecificity(item);
+            RuleSpecificity includeSpec = ActiveIncludeMatcher.GetMatchSpecificity(item);
+
+            if (excludeSpec != RuleSpecificity.None)
+            {
+                // A strictly more specific include rule (e.g. exact item or flavored ID) overrides a broader exclude rule (e.g. tag or base ID).
+                // At equal or higher specificity, ExcludeItemIds always wins.
+                if (includeSpec > excludeSpec)
+                {
+                    reason = MatchReason.Whitelist;
+                    return ResolveMultiplier(config, group, categoryEnabled);
+                }
+
+                reason = MatchReason.Excluded;
+                return null;
+            }
+
             if (categoryEnabled)
             {
                 reason = MatchReason.Category;
-                return ResolveMultiplierForGroup(config, group);
+                return ResolveMultiplier(config, group, categoryEnabled: true);
             }
 
-            if (ActiveIncludeMatcher.Matches(item))
+            if (includeSpec != RuleSpecificity.None)
             {
                 reason = MatchReason.Whitelist;
-                return ResolveMultiplierForGroup(config, group);
+                return ResolveMultiplier(config, group, categoryEnabled: false);
             }
 
             reason = MatchReason.None;
             return null;
         }
 
-        private static float ResolveMultiplierForGroup(ModConfig config, ProductGroup group)
+        private static float ResolveMultiplier(ModConfig config, ProductGroup group, bool categoryEnabled)
         {
             if (config.UseYearScaling)
                 return GetYearMultiplier(config, GetCurrentGameYear());
 
-            if (!config.UseCategoryMultipliers)
+            if (!config.UseCategoryMultipliers || !categoryEnabled)
                 return config.PriceMultiplier;
 
             return group switch
@@ -1553,8 +1601,47 @@ namespace MultiplyFarmArtisanPrices
             config.ExcludeItemIds = ItemRuleMatcher.SanitizeRuleList(config.ExcludeItemIds);
         }
 
+        private static string GetHeldItemRule(SObject held)
+        {
+            string qualifiedId = ItemRuleMatcher.NormalizeRule(held.QualifiedItemId);
+            if (qualifiedId.Length == 0)
+                return string.Empty;
+
+            string? preservedId = ItemRuleMatcher.GetPreservedItemId(held);
+            return preservedId is not null ? $"{qualifiedId}/{preservedId}" : qualifiedId;
+        }
+
         private static void RemoveMatchingItemRules(List<string> list, SObject item)
         {
+            string? preservedId = ItemRuleMatcher.GetPreservedItemId(item);
+            if (preservedId is not null)
+            {
+                var baseData = ItemRegistry.GetData(item.QualifiedItemId);
+                bool hasSpecificName =
+                    !string.IsNullOrEmpty(item.Name) &&
+                    !item.Name.Equals(baseData?.InternalName, StringComparison.OrdinalIgnoreCase);
+                bool hasSpecificDisplayName =
+                    !string.IsNullOrEmpty(item.DisplayName) &&
+                    !item.DisplayName.Equals(baseData?.DisplayName, StringComparison.OrdinalIgnoreCase);
+
+                list.RemoveAll(existing =>
+                {
+                    if (ItemRuleMatcher.TryParseFlavoredRule(existing, out string baseKey, out string rulePreservedId))
+                    {
+                        bool baseMatches =
+                            (!string.IsNullOrEmpty(item.QualifiedItemId) && baseKey.Equals(item.QualifiedItemId, StringComparison.OrdinalIgnoreCase)) ||
+                            (!string.IsNullOrEmpty(item.ItemId) && baseKey.Equals(item.ItemId, StringComparison.OrdinalIgnoreCase));
+
+                        return baseMatches && rulePreservedId.Equals(preservedId, StringComparison.OrdinalIgnoreCase);
+                    }
+
+                    return (hasSpecificName && existing.Equals(item.Name, StringComparison.OrdinalIgnoreCase)) ||
+                           (hasSpecificDisplayName && existing.Equals(item.DisplayName, StringComparison.OrdinalIgnoreCase));
+                });
+
+                return;
+            }
+
             list.RemoveAll(existing =>
                 (!string.IsNullOrEmpty(item.QualifiedItemId) && existing.Equals(item.QualifiedItemId, StringComparison.OrdinalIgnoreCase)) ||
                 (!string.IsNullOrEmpty(item.ItemId) && existing.Equals(item.ItemId, StringComparison.OrdinalIgnoreCase)) ||
