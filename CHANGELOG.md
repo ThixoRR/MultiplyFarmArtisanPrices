@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.0
+
+### Added
+- **Per-item custom multipliers (`ItemMultipliers`):** configure individual multipliers (`x0.25`–`x10`) for specific items, flavored variants (e.g. `"(O)348/268": 1.25` for Starfruit Wine), item names, or context tags (`"tag:forage_item": 1.5`) in `config.json`, `SaveData`, or via `mfap_set item [rule] <value>`, with full specificity precedence (`FlavoredId > Exact > BaseId > Tag`) and Multiplayer Co-op sync.
+- **Optional per-save settings (`SaveData`):** toggle **Per-save settings** in GMCM (or `mfap_set persave on|off`) while loaded into a singleplayer or host farm to store separate multipliers, modes, categories, and custom rules inside that save without modifying global `config.json`. Turning it off deletes the save override and restores `config.json`.
+- **In-GMCM custom rules summary:** added a live localized summary paragraph under the Hotkeys section showing active counts of included items, excluded items, and custom multipliers without opening the SMAPI console.
+- **Optional HUD item inspection hotkey (`InspectHeldItemKey`, unbound by default):** configure a key in GMCM to display the held item's vanilla vs. final sell price, match source, and active multiplier directly on the HUD — read-only and usable by Co-op farmhands too.
+
+### Improved
+- **Modular codebase architecture:** refactored the project into `Models/`, `Rules/`, `Services/`, `Patches/`, and `UI/` with a slim `ModEntry.cs` orchestrator and isolated GMCM draft state (preventing cancel/reset from mutating active config).
+- Farmhands connected to a host can now save local keybinds (such as `InspectHeldItemKey`) in GMCM while pricing controls remain locked to the host.
+- Updated CI translation validation to scan all `**/*.cs` files recursively and updated all 12 official Stardew Valley translations.
+
 ## 1.3.1
 
 ### Fixed

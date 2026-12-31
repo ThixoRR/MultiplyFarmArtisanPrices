@@ -1,18 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using MultiplyFarmArtisanPrices.Models;
+using StardewValley;
 using SObject = StardewValley.Object;
 
-namespace MultiplyFarmArtisanPrices
+namespace MultiplyFarmArtisanPrices.Rules
 {
-    internal enum RuleSpecificity
-    {
-        None = 0,
-        Tag = 1,
-        BaseId = 2,
-        Exact = 3,
-        FlavoredId = 4
-    }
-
     /// <summary>Fast, allocation-free matcher for item whitelist/blacklist rules (IDs, flavored IDs, names, and context tags).</summary>
     internal sealed class ItemRuleMatcher
     {
@@ -132,6 +126,16 @@ namespace MultiplyFarmArtisanPrices
             return cleaned.Length > 0 ? cleaned : null;
         }
 
+        public static string GetHeldItemRule(SObject held)
+        {
+            string qualifiedId = NormalizeRule(held.QualifiedItemId);
+            if (qualifiedId.Length == 0)
+                return string.Empty;
+
+            string? preservedId = GetPreservedItemId(held);
+            return preservedId is not null ? $"{qualifiedId}/{preservedId}" : qualifiedId;
+        }
+
         public static bool TryParseFlavoredRule(string? raw, out string baseKey, out string preservedId)
         {
             baseKey = string.Empty;
@@ -210,6 +214,62 @@ namespace MultiplyFarmArtisanPrices
             }
 
             return result;
+        }
+
+        public static bool AddRule(List<string> list, string normalizedRule)
+        {
+            if (list.Any(existing => existing.Equals(normalizedRule, StringComparison.OrdinalIgnoreCase)))
+                return false;
+
+            list.Add(normalizedRule);
+            return true;
+        }
+
+        public static bool RemoveRule(List<string> list, string normalizedRule)
+        {
+            int removed = list.RemoveAll(existing => existing.Equals(normalizedRule, StringComparison.OrdinalIgnoreCase));
+            return removed > 0;
+        }
+
+        /// <summary>
+        /// Checks whether <paramref name="rule"/> targets <paramref name="item"/> specifically (without matching broader
+        /// base-container IDs on flavored objects or context tags), used when hotkeys toggle a single item.
+        /// </summary>
+        public static bool IsSpecificMatchForItem(string rule, SObject item)
+        {
+            string? preservedId = GetPreservedItemId(item);
+            if (preservedId is not null)
+            {
+                if (TryParseFlavoredRule(rule, out string baseKey, out string rulePreservedId))
+                {
+                    bool baseMatches =
+                        (!string.IsNullOrEmpty(item.QualifiedItemId) && baseKey.Equals(item.QualifiedItemId, StringComparison.OrdinalIgnoreCase)) ||
+                        (!string.IsNullOrEmpty(item.ItemId) && baseKey.Equals(item.ItemId, StringComparison.OrdinalIgnoreCase));
+
+                    return baseMatches && rulePreservedId.Equals(preservedId, StringComparison.OrdinalIgnoreCase);
+                }
+
+                var baseData = ItemRegistry.GetData(item.QualifiedItemId);
+                bool hasSpecificName =
+                    !string.IsNullOrEmpty(item.Name) &&
+                    !item.Name.Equals(baseData?.InternalName, StringComparison.OrdinalIgnoreCase);
+                bool hasSpecificDisplayName =
+                    !string.IsNullOrEmpty(item.DisplayName) &&
+                    !item.DisplayName.Equals(baseData?.DisplayName, StringComparison.OrdinalIgnoreCase);
+
+                return (hasSpecificName && rule.Equals(item.Name, StringComparison.OrdinalIgnoreCase)) ||
+                       (hasSpecificDisplayName && rule.Equals(item.DisplayName, StringComparison.OrdinalIgnoreCase));
+            }
+
+            return (!string.IsNullOrEmpty(item.QualifiedItemId) && rule.Equals(item.QualifiedItemId, StringComparison.OrdinalIgnoreCase)) ||
+                   (!string.IsNullOrEmpty(item.ItemId) && rule.Equals(item.ItemId, StringComparison.OrdinalIgnoreCase)) ||
+                   (!string.IsNullOrEmpty(item.Name) && rule.Equals(item.Name, StringComparison.OrdinalIgnoreCase)) ||
+                   (!string.IsNullOrEmpty(item.DisplayName) && rule.Equals(item.DisplayName, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public static void RemoveMatchingItemRules(List<string> list, SObject item)
+        {
+            list.RemoveAll(existing => IsSpecificMatchForItem(existing, item));
         }
 
         private static string StripObjectQualifier(string id)

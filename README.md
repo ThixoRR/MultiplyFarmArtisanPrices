@@ -11,9 +11,10 @@ A lightweight **SMAPI** mod for **Stardew Valley 1.6+** that multiplies the **se
   - **Global mode:** one multiplier for all enabled categories.
   - **Per-category mode:** independent multipliers for each enabled category.
   - **Year progression mode (optional):** automatic scaling by save year (**Year 1** default `x2.5`, **Year 2** default `x1.75`, **Year 3+** default `x1.0`), ideal for speeding up the early game without breaking late-game balance — with an automatic HUD notification on Spring 1 of Year 2 and Year 3.
-- **Multiplayer Co-op Sync (Host → Farmhands):** When farmhands also have this mod installed, the host automatically syncs active settings (multipliers, year progression, categories, and custom rules) on join and whenever changed live (via GMCM or console commands). Farmhands' local `config.json` is never modified, and GMCM shows read-only host values while connected.
-- **Custom Whitelist / Blacklist (`IncludeItemIds` & `ExcludeItemIds`):** Fine-tune specific items or modded content (SVE, Ridgeside Village, Cornucopia, etc.) by `QualifiedItemId` (e.g. `"(O)812"`), **flavored ID** (e.g. `"(O)348/268"` for Starfruit Wine or `"(O)SmokedFish/163"` for Smoked Legend), `ItemId` (`"812"`), exact item name (e.g. `"Starfruit Wine"`), or context tag (`"tag:forage_item"`). More specific rules override broader ones (e.g. an exact/flavored include overrides a `tag:` or base-ID exclude), and `ExcludeItemIds` always wins on ties.
-- **In-game hotkeys (configurable via GMCM):** Hold any item in your hotbar and press **`Add`** (Numpad `+`) to include it or **`OemMinus`** (`-`) to exclude it, or press **`LeftAlt + Delete`** to clear all custom rules — with flavored-item precision (excluding Starfruit Wine won't exclude other wines), idempotent behavior, instant localized HUD feedback, and live sync to farmhands when hosting.
+- **Multiplayer Co-op Sync (Host → Farmhands):** When farmhands also have this mod installed, the host automatically syncs active settings (multipliers, year progression, categories, per-save overrides, and custom rules) on join and whenever changed live (via GMCM or console commands). Farmhands' local `config.json` pricing is never modified, and GMCM shows read-only host values while connected.
+- **Optional Per-Save Settings (`SaveData`):** Enable **Per-save settings** in GMCM (or run `mfap_set persave on`) inside a singleplayer or host farm to give that farm its own multipliers, mode, categories, and custom rules without changing global `config.json` or other saves. Keybinds remain global per player.
+- **Custom Whitelist, Blacklist & Per-Item Multipliers (`IncludeItemIds`, `ExcludeItemIds` & `ItemMultipliers`):** Fine-tune specific items or modded content (SVE, Ridgeside Village, Cornucopia, etc.) by `QualifiedItemId` (e.g. `"(O)812"`), **flavored ID** (e.g. `"(O)348/268"` for Starfruit Wine or `"(O)SmokedFish/163"` for Smoked Legend), `ItemId` (`"812"`), exact item name (e.g. `"Starfruit Wine"`), or context tag (`"tag:forage_item"`). Give individual items custom multipliers (e.g. `"(O)348/268": 1.25`) that override global/category/year multipliers. More specific rules override broader ones, and `ExcludeItemIds` always wins on ties.
+- **In-game hotkeys & GMCM summary (configurable via GMCM):** Hold any item in your hotbar and press **`Add`** (Numpad `+`) to include it, **`OemMinus`** (`-`) to exclude it, **`LeftAlt + Delete`** to clear all custom rules, or bind an optional **Inspect held item** hotkey (`InspectHeldItemKey`, works for farmhands too) to view vanilla vs. final sell price and match source directly on the HUD. GMCM also shows a live summary of active custom rules.
 - **Accurate Stardew 1.6 coverage:**
   - **Crops** *(enabled by default)*: vegetables, fruits, flowers, Sweet Gem Berry, and Coffee Bean.
   - **Animal Products** *(enabled by default)*: eggs (including Dinosaur Egg), milk, wool, duck feathers, rabbit's feet, meat, and truffles.
@@ -23,10 +24,10 @@ A lightweight **SMAPI** mod for **Stardew Valley 1.6+** that multiplies the **se
 - **Console commands:** Inspect items, manage rules, and tweak settings live without restarting:
   - `mfap_status` — show active mode, multipliers, year tier, multiplayer sync state, and custom rule counts.
   - `mfap_inspect` — inspect your currently held item (ID, category, context tags, matched rule, vanilla sell price vs. final price).
-  - `mfap_set <value>` / `mfap_set <crops|animal|artisan|forage|roe|whitelist> <value>` / `mfap_set year [1|2|3 <val> | <y1> <y2> <y3>]` / `mfap_set global` — update multipliers and modes on the fly.
+  - `mfap_set <value>` / `mfap_set <crops|animal|artisan|forage|roe|whitelist> <value>` / `mfap_set item [rule] <value>` / `mfap_set year [1|2|3 <val> | <y1> <y2> <y3>]` / `mfap_set persave <on|off>` / `mfap_set global` — update multipliers, per-item overrides, per-save mode, and pricing modes on the fly.
   - `mfap_include [id|tag:<name>]` — add the held item or a rule to `IncludeItemIds`.
   - `mfap_exclude [id|tag:<name>]` — add the held item or a rule to `ExcludeItemIds`.
-  - `mfap_rules` / `mfap_rules remove <rule>` / `mfap_rules clear` — view, remove, or clear custom include/exclude rules.
+  - `mfap_rules` / `mfap_rules remove <rule>` / `mfap_rules clear` — view, remove, or clear custom include, exclude, and per-item multiplier rules.
   - `mfap_reload` — reload `config.json` from disk live (and sync to connected farmhands if hosting).
 - **Full game localization:** Includes translations for all 12 official Stardew Valley languages (`default`/`en`, `es`, `pt`, `fr`, `de`, `it`, `ja`, `ko`, `ru`, `zh`, `tr`, `hu`).
 
@@ -53,11 +54,14 @@ A lightweight **SMAPI** mod for **Stardew Valley 1.6+** that multiplies the **se
   "IncludeHeldItemKey": "Add",
   "ExcludeHeldItemKey": "OemMinus",
   "ClearRulesKey": "LeftAlt + Delete",
+  "InspectHeldItemKey": "",
   "IncludeItemIds": [],
   "ExcludeItemIds": [
-    "Starfruit Wine",
     "Ancient Fruit Wine"
-  ]
+  ],
+  "ItemMultipliers": {
+    "(O)348/268": 1.25
+  }
 }
 ```
 

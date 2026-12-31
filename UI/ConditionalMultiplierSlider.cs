@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using StardewValley;
 using StardewValley.Menus;
 
-namespace MultiplyFarmArtisanPrices
+namespace MultiplyFarmArtisanPrices.UI
 {
     /// <summary>A Stardew-styled GMCM slider that visually dims and ignores input while disabled.</summary>
     internal sealed class ConditionalMultiplierSlider

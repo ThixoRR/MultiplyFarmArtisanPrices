@@ -5,7 +5,7 @@ using Microsoft.Xna.Framework.Input;
 using StardewValley;
 using StardewValley.Menus;
 
-namespace MultiplyFarmArtisanPrices
+namespace MultiplyFarmArtisanPrices.UI
 {
     /// <summary>A Stardew-styled GMCM checkbox that supports live programmatic updates and disabled states.</summary>
     internal sealed class ConditionalCheckbox

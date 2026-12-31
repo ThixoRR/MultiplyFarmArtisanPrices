@@ -12,6 +12,8 @@ namespace MultiplyFarmArtisanPrices
 
         void AddSectionTitle(IManifest mod, Func<string> text, Func<string>? tooltip = null);
 
+        void AddParagraph(IManifest mod, Func<string> text);
+
         void AddBoolOption(
             IManifest mod,
             Func<bool> getValue,

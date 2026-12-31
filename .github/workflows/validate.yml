@@ -68,7 +68,10 @@ jobs:
                           )
 
           referenced_keys = set()
-          for cs_path in glob.glob("*.cs"):
+          for cs_path in glob.glob("**/*.cs", recursive=True):
+              normalized_path = cs_path.replace("\\", "/")
+              if normalized_path.startswith(("bin/", "obj/")) or "/bin/" in normalized_path or "/obj/" in normalized_path:
+                  continue
               with open(cs_path, encoding="utf-8") as f:
                   text = f.read()
               referenced_keys.update(re.findall(r'Translation\.Get\(\s*"([^"]+)"', text))
